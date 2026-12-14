@@ -11,8 +11,8 @@
   DTS:LocaleID="2057"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="19"
-  DTS:VersionGUID="{5CD7D59C-CE48-4409-8A61-F8498E45E6F9}">
+  DTS:VersionBuild="21"
+  DTS:VersionGUID="{BF02212D-D513-461F-8AF9-F42769F658C4}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -833,6 +833,10 @@ from CHALLENGE_425_INPUT</property>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
+          Size="145.6,41.6"
+          Id="Package\Challenge 425"
+          TopLeft="300.833316896525,168.999998824795" />
+        <NodeLayout
           Size="156,41.6"
           Id="Package\Load Input to DB"
           TopLeft="297.499983745317,34.666666425599" />
@@ -840,10 +844,6 @@ from CHALLENGE_425_INPUT</property>
           Size="153.6,41.6"
           Id="Package\Truncate Output"
           TopLeft="297.499983745317,97.9333326523169" />
-        <NodeLayout
-          Size="145.6,41.6"
-          Id="Package\Challenge 425"
-          TopLeft="300.833316896525,168.999998824795" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="373.966650320921,139.533332652317">
@@ -870,10 +870,94 @@ from CHALLENGE_425_INPUT</property>
     </LayoutInfo>
   </Package>
   <TaskHost
+    design-time-name="Package\Challenge 425">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="152,41.6"
+          Id="Package\Challenge 425\OLE DB Source"
+          TopLeft="149.999997764826,91.9999986290932" />
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\Challenge 425\Derived Column"
+          TopLeft="147.999997794628,176.999997362495" />
+        <EdgeLayout
+          Id="Package\Challenge 425.Paths[OLE DB Source Output]"
+          TopLeft="225.199997779727,133.599998629093">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43.3999987334013"
+              Start="0,0"
+              End="0,35.8999987334013">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.8999987334013" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="Stack Overflow magic to get row_id without an order by"
+          ParentId="Package\Challenge 425"
+          FontInfo="{assembly:Null}"
+          Size="324,40"
+          Id="2738909a-d8b0-4fcd-93c4-4e60b7f0380d"
+          TopLeft="311.666662022471,94.9999985843897" />
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\Challenge 425\OLE DB Destination"
+          TopLeft="136.499998065333,289.866662560834" />
+        <EdgeLayout
+          Id="Package\Challenge 425.Paths[Derived Column Output]"
+          TopLeft="223.249997929981,218.599997362495">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,71.2666651983392"
+              Start="0,0"
+              End="0,63.7666651983392">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,63.7666651983392" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Challenge 425\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
     design-time-name="Package\Load Input to DB">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="151.2,41.6"
           Id="Package\Load Input to DB\Flat File Source"
@@ -901,7 +985,9 @@ from CHALLENGE_425_INPUT</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -909,103 +995,6 @@ from CHALLENGE_425_INPUT</property>
   </TaskHost>
   <PipelineComponentMetadata
     design-time-name="Package\Load Input to DB\OLE DB Destination">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\Challenge 425">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="152,41.6"
-          Id="Package\Challenge 425\OLE DB Source"
-          TopLeft="149.999997764826,91.9999986290932" />
-        <NodeLayout
-          Size="171.2,41.6"
-          Id="Package\Challenge 425\OLE DB Destination"
-          TopLeft="138.999997928739,262.999996080995" />
-        <NodeLayout
-          Size="152.8,41.6"
-          Id="Package\Challenge 425\Derived Column"
-          TopLeft="147.999997794628,176.999997362495" />
-        <EdgeLayout
-          Id="Package\Challenge 425.Paths[OLE DB Source Output]"
-          TopLeft="225.199997779727,133.599998629093">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,43.3999987334013"
-              Start="0,0"
-              End="0,35.8999987334013">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,35.8999987334013" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Challenge 425.Paths[Derived Column Output]"
-          TopLeft="224.499997861683,218.599997362495">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,44.3999987185002"
-              Start="0,0"
-              End="0,36.8999987185002">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,36.8999987185002" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <AnnotationLayout
-          Text="Stack Overflow magic to get row_id without an order by"
-          ParentId="Package\Challenge 425"
-          FontInfo="{assembly:Null}"
-          Size="324,60"
-          Id="2738909a-d8b0-4fcd-93c4-4e60b7f0380d"
-          TopLeft="311.666662022471,94.9999985843897" />
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Challenge 425\OLE DB Source">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Challenge 425\OLE DB Destination">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
