@@ -1,0 +1,2060 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/14/2026 9:43:19 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="KBDS59"
+  DTS:CreatorName="AzureAD\KenUedaBurgess"
+  DTS:DTSID="{0786CB74-E164-4513-8908-77B1E57751AA}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="2057"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="26"
+  DTS:VersionGUID="{78B896E4-7E3C-4056-B031-79A9EEE9AA25}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[challenge 390 input csv]"
+      DTS:CreationName="FLATFILE"
+      DTS:Description="Inputs for alteryx challenge 390 (.csv file)"
+      DTS:DTSID="{D549246E-9B9E-4780-98A0-D50810E84C3F}"
+      DTS:ObjectName="challenge 390 input csv">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="2057"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="C:\Users\KenUedaBurgess\Documents\SSIS Alteryx Challenges\inputs\Challenge 390_Start File\Cricket_Every_T20i_International_Innings.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Match_ID"
+              DTS:DTSID="{B08C1284-0FF5-4439-BA58-33798FB8EE44}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Player_Name"
+              DTS:DTSID="{E41C1EA0-3F88-48BF-88B5-CB587A5E9960}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Team"
+              DTS:DTSID="{A3BEFAF2-9256-4E3D-99AE-9903EC55670F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Opposition"
+              DTS:DTSID="{4E12CBA8-C632-46DC-AF0A-538CC85C0E65}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Runs"
+              DTS:DTSID="{ABC65837-7F66-4BD0-81F4-BE7117F7FA8D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="NotOut"
+              DTS:DTSID="{A14EDDFF-79EE-4EA5-8B60-83CABFCCE0B2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Mins"
+              DTS:DTSID="{F1C28E65-64F6-4733-8D0E-4965917C7222}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="BF"
+              DTS:DTSID="{B08A45D1-6092-48A7-B388-224FD63A3A55}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="4s"
+              DTS:DTSID="{57DC73F0-FA1C-46CF-8CF9-36FB978A0DB8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="6s"
+              DTS:DTSID="{1BEE1FD2-2C98-41BB-AD98-0BD326053602}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="SR"
+              DTS:DTSID="{B79216EE-1891-43DE-B14B-866FD44F4E7E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Inns"
+              DTS:DTSID="{DE85D3BE-2354-44ED-8BF1-8C831326D1E6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ground"
+              DTS:DTSID="{9C84499B-BDAD-4E08-AEE5-0A3F8E83F1B5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Start Date"
+              DTS:DTSID="{CDF90318-74E7-4D72-9894-23780701B064}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Match_Winner"
+              DTS:DTSID="{8320D36C-B5B1-4242-9C79-7979E9677A6D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Margin"
+              DTS:DTSID="{30B10E12-6D18-4F0D-99DF-DD0790F51469}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost alteryx challenges]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{75210601-DAB0-472E-854E-0793CB6D9955}"
+      DTS:ObjectName="localhost alteryx challenges">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=AlteryxChallenges;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{75210601-DAB0-472E-854E-0793CB6D9955}localhost;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Challenge 390"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{7FB5E3D9-C5C2-4C20-8DF9-1EB6515802E6}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Challenge 390"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Challenge 390\Aggregate"
+              componentClassID="Microsoft.Aggregate"
+              contactInfo="Aggregate;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+              description="Aggregates data with functions such as Average, Sum, Count, Max, and Min. For example, group data to compute the sum of sales per product or the average visits per day."
+              name="Aggregate"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                  name="KeyScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                  name="Keys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the approximate number of distinct values in a column that the aggregation counts distinctly. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no CountDistinctScale value is used."
+                  name="CountDistinctScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the exact number of distinct values in a column that the aggregation counts distinctly. If a CountDistinctScale value is specified, the value in CountDistinctKeys takes precedence."
+                  name="CountDistinctKeys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage by which memory can be extended during the aggregation. Valid values are between 1 and 100."
+                  name="AutoExtendFactor">25</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Challenge 390\Aggregate.Inputs[Aggregate Input 1]"
+                  name="Aggregate Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Challenge 390\Aggregate.Inputs[Aggregate Input 1].Columns[PLAYER_NAME]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="PLAYER_NAME"
+                      lineageId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[PLAYER_NAME]" />
+                    <inputColumn
+                      refId="Package\Challenge 390\Aggregate.Inputs[Aggregate Input 1].Columns[RUNS_INT]"
+                      cachedDataType="i8"
+                      cachedName="RUNS_INT"
+                      lineageId="Package\Challenge 390\Derived Column.Outputs[Derived Column Output].Columns[RUNS_INT]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Challenge 390\Aggregate.Outputs[Aggregate Output 1]"
+                  name="Aggregate Output 1">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                      name="KeyScale"
+                      typeConverter="KeyScaleType">0</property>
+                    <property
+                      dataType="System.Null"
+                      description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                      name="Keys" />
+                  </properties>
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Challenge 390\Aggregate.Outputs[Aggregate Output 1].Columns[PLAYER_NAME]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Challenge 390\Aggregate.Outputs[Aggregate Output 1].Columns[PLAYER_NAME]"
+                      name="PLAYER_NAME">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[PLAYER_NAME]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Challenge 390\Aggregate.Outputs[Aggregate Output 1].Columns[RUNS_INT]"
+                      dataType="i8"
+                      lineageId="Package\Challenge 390\Aggregate.Outputs[Aggregate Output 1].Columns[RUNS_INT]"
+                      name="RUNS_INT">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Challenge 390\Derived Column.Outputs[Derived Column Output].Columns[RUNS_INT]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">4</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Challenge 390\Conditional Split"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Conditional Split"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Challenge 390\Conditional Split.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Challenge 390\Conditional Split.Inputs[Conditional Split Input].Columns[TEAM]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="TEAM"
+                      lineageId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[TEAM]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Challenge 390\Conditional Split.Outputs[USA Team]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="USA Team"
+                  synchronousInputId="Package\Challenge 390\Conditional Split.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">#{Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[TEAM]} == "U.S.A."</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">TEAM == "U.S.A."</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Challenge 390\Conditional Split.Outputs[Conditional Split Default Output]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Conditional Split Default Output"
+                  synchronousInputId="Package\Challenge 390\Conditional Split.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Challenge 390\Conditional Split.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Challenge 390\Conditional Split.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Challenge 390\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Challenge 390\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Challenge 390\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Challenge 390\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Challenge 390\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Challenge 390\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Challenge 390\Derived Column.Inputs[Derived Column Input].Columns[RUNS]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="RUNS"
+                      lineageId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[RUNS]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Challenge 390\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Challenge 390\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Challenge 390\Derived Column.Outputs[Derived Column Output].Columns[RUNS_INT]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Challenge 390\Derived Column.Outputs[Derived Column Output].Columns[RUNS_INT]"
+                      name="RUNS_INT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[REPLACE](#{Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[RUNS]},"*","") == "DNB" || [REPLACE](#{Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[RUNS]},"*","") == "TDNB" ? NULL(DT_I8) : (DT_I8)[REPLACE](#{Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[RUNS]},"*","")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">REPLACE(RUNS,"*","") == "DNB" || REPLACE(RUNS,"*","") == "TDNB" ? NULL(DT_I8) : (DT_I8)REPLACE(RUNS,"*","")</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Challenge 390\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Challenge 390\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Challenge 390\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Challenge 390\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Challenge 390\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Challenge 390\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Challenge 390\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[CHALLENGE_390_OUTPUT]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Challenge 390\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost alteryx challenges]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost alteryx challenges]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Challenge 390\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Challenge 390\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PLAYER_NAME]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="PLAYER_NAME"
+                      externalMetadataColumnId="Package\Challenge 390\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PLAYER_NAME]"
+                      lineageId="Package\Challenge 390\Sort.Outputs[Sort Output].Columns[PLAYER_NAME]" />
+                    <inputColumn
+                      refId="Package\Challenge 390\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[RUNS_INT]"
+                      cachedDataType="i8"
+                      cachedName="RUNS_INT"
+                      cachedSortKeyPosition="-1"
+                      externalMetadataColumnId="Package\Challenge 390\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SUM_RUNS]"
+                      lineageId="Package\Challenge 390\Sort.Outputs[Sort Output].Columns[RUNS_INT]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Challenge 390\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PLAYER_NAME]"
+                      dataType="wstr"
+                      length="50"
+                      name="PLAYER_NAME" />
+                    <externalMetadataColumn
+                      refId="Package\Challenge 390\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SUM_RUNS]"
+                      dataType="i4"
+                      name="SUM_RUNS" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Challenge 390\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Challenge 390\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Challenge 390\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Challenge 390\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Challenge 390\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Challenge 390\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Challenge 390\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[CHALLENGE_390_INPUT]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Challenge 390\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost alteryx challenges]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost alteryx challenges]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[PLAYER_NAME]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PLAYER_NAME]"
+                      length="50"
+                      lineageId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[PLAYER_NAME]"
+                      name="PLAYER_NAME"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[TEAM]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TEAM]"
+                      length="50"
+                      lineageId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[TEAM]"
+                      name="TEAM"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[RUNS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[RUNS]"
+                      length="50"
+                      lineageId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[RUNS]"
+                      name="RUNS"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PLAYER_NAME]"
+                      dataType="wstr"
+                      length="50"
+                      name="PLAYER_NAME" />
+                    <externalMetadataColumn
+                      refId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TEAM]"
+                      dataType="wstr"
+                      length="50"
+                      name="TEAM" />
+                    <externalMetadataColumn
+                      refId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[RUNS]"
+                      dataType="wstr"
+                      length="50"
+                      name="RUNS" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PLAYER_NAME]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PLAYER_NAME]"
+                      name="PLAYER_NAME" />
+                    <outputColumn
+                      refId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TEAM]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TEAM]"
+                      name="TEAM" />
+                    <outputColumn
+                      refId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[RUNS]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[RUNS]"
+                      name="RUNS" />
+                    <outputColumn
+                      refId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Challenge 390\Sort"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by 'customer id' before it is written to a flat file and delivered to another department. Note: We do not recommend this transformation for large data flows."
+              name="Sort"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the maximum number of threads to use for sorting."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Challenge 390\Sort.Inputs[Sort Input]"
+                  name="Sort Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Challenge 390\Sort.Inputs[Sort Input].Columns[PLAYER_NAME]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="PLAYER_NAME"
+                      lineageId="Package\Challenge 390\Aggregate.Outputs[Aggregate Output 1].Columns[PLAYER_NAME]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Challenge 390\Sort.Inputs[Sort Input].Columns[RUNS_INT]"
+                      cachedDataType="i8"
+                      cachedName="RUNS_INT"
+                      lineageId="Package\Challenge 390\Aggregate.Outputs[Aggregate Output 1].Columns[RUNS_INT]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">-1</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Challenge 390\Sort.Outputs[Sort Output]"
+                  isSorted="true"
+                  name="Sort Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Challenge 390\Sort.Outputs[Sort Output].Columns[PLAYER_NAME]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Challenge 390\Sort.Outputs[Sort Output].Columns[PLAYER_NAME]"
+                      name="PLAYER_NAME">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Challenge 390\Aggregate.Outputs[Aggregate Output 1].Columns[PLAYER_NAME]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Challenge 390\Sort.Outputs[Sort Output].Columns[RUNS_INT]"
+                      dataType="i8"
+                      lineageId="Package\Challenge 390\Sort.Outputs[Sort Output].Columns[RUNS_INT]"
+                      name="RUNS_INT"
+                      sortKeyPosition="-1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Challenge 390\Aggregate.Outputs[Aggregate Output 1].Columns[RUNS_INT]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Challenge 390.Paths[Aggregate Output 1]"
+              endId="Package\Challenge 390\Sort.Inputs[Sort Input]"
+              name="Aggregate Output 1"
+              startId="Package\Challenge 390\Aggregate.Outputs[Aggregate Output 1]" />
+            <path
+              refId="Package\Challenge 390.Paths[Derived Column Output]"
+              endId="Package\Challenge 390\Aggregate.Inputs[Aggregate Input 1]"
+              name="Derived Column Output"
+              startId="Package\Challenge 390\Derived Column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Challenge 390.Paths[OLE DB Source Output]"
+              endId="Package\Challenge 390\Conditional Split.Inputs[Conditional Split Input]"
+              name="OLE DB Source Output"
+              startId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Challenge 390.Paths[Sort Output]"
+              endId="Package\Challenge 390\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Sort Output"
+              startId="Package\Challenge 390\Sort.Outputs[Sort Output]" />
+            <path
+              refId="Package\Challenge 390.Paths[USA Team]"
+              endId="Package\Challenge 390\Derived Column.Inputs[Derived Column Input]"
+              name="USA Team"
+              startId="Package\Challenge 390\Conditional Split.Outputs[USA Team]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Push Data to SSMS"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{194563EE-32EE-439B-9D97-2E2625F31E75}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Push Data to SSMS"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Push Data to SSMS\Flat File Source"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="2057"
+              name="Flat File Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Push Data to SSMS\Flat File Source.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[challenge 390 input csv]"
+                  connectionManagerRefId="Package.ConnectionManagers[challenge 390 input csv]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Match_ID]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Match_ID]"
+                      length="50"
+                      lineageId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Match_ID]"
+                      name="Match_ID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Player_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Player_Name]"
+                      length="50"
+                      lineageId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Player_Name]"
+                      name="Player_Name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Team]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Team]"
+                      length="50"
+                      lineageId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Team]"
+                      name="Team"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Opposition]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Opposition]"
+                      length="50"
+                      lineageId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Opposition]"
+                      name="Opposition"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Runs]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Runs]"
+                      length="50"
+                      lineageId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Runs]"
+                      name="Runs"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[NotOut]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[NotOut]"
+                      length="50"
+                      lineageId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[NotOut]"
+                      name="NotOut"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Mins]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Mins]"
+                      length="50"
+                      lineageId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Mins]"
+                      name="Mins"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[BF]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[BF]"
+                      length="50"
+                      lineageId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[BF]"
+                      name="BF"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[4s]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[4s]"
+                      length="50"
+                      lineageId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[4s]"
+                      name="4s"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[6s]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[6s]"
+                      length="50"
+                      lineageId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[6s]"
+                      name="6s"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[SR]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[SR]"
+                      length="50"
+                      lineageId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[SR]"
+                      name="SR"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Inns]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Inns]"
+                      length="50"
+                      lineageId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Inns]"
+                      name="Inns"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Ground]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Ground]"
+                      length="50"
+                      lineageId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Ground]"
+                      name="Ground"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Start Date]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Start Date]"
+                      length="50"
+                      lineageId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Start Date]"
+                      name="Start Date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Match_Winner]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Match_Winner]"
+                      length="50"
+                      lineageId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Match_Winner]"
+                      name="Match_Winner"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Margin]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Margin]"
+                      length="50"
+                      lineageId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Margin]"
+                      name="Margin"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Match_ID]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Match_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Player_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Player_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Team]"
+                      dataType="wstr"
+                      length="50"
+                      name="Team" />
+                    <externalMetadataColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Opposition]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Opposition" />
+                    <externalMetadataColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Runs]"
+                      dataType="wstr"
+                      length="50"
+                      name="Runs" />
+                    <externalMetadataColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[NotOut]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="NotOut" />
+                    <externalMetadataColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Mins]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Mins" />
+                    <externalMetadataColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[BF]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="BF" />
+                    <externalMetadataColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[4s]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="4s" />
+                    <externalMetadataColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[6s]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="6s" />
+                    <externalMetadataColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[SR]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="SR" />
+                    <externalMetadataColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Inns]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Inns" />
+                    <externalMetadataColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Ground]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Ground" />
+                    <externalMetadataColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Start Date]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Start Date" />
+                    <externalMetadataColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Match_Winner]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Match_Winner" />
+                    <externalMetadataColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Margin]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Margin" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Push Data to SSMS\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[CHALLENGE_390_INPUT]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Push Data to SSMS\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost alteryx challenges]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost alteryx challenges]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Push Data to SSMS\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Push Data to SSMS\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Player_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Player_Name"
+                      externalMetadataColumnId="Package\Push Data to SSMS\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PLAYER_NAME]"
+                      lineageId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Player_Name]" />
+                    <inputColumn
+                      refId="Package\Push Data to SSMS\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Team]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Team"
+                      externalMetadataColumnId="Package\Push Data to SSMS\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TEAM]"
+                      lineageId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Team]" />
+                    <inputColumn
+                      refId="Package\Push Data to SSMS\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Runs]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Runs"
+                      externalMetadataColumnId="Package\Push Data to SSMS\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RUNS]"
+                      lineageId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output].Columns[Runs]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Push Data to SSMS\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PLAYER_NAME]"
+                      dataType="wstr"
+                      length="50"
+                      name="PLAYER_NAME" />
+                    <externalMetadataColumn
+                      refId="Package\Push Data to SSMS\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TEAM]"
+                      dataType="wstr"
+                      length="50"
+                      name="TEAM" />
+                    <externalMetadataColumn
+                      refId="Package\Push Data to SSMS\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RUNS]"
+                      dataType="wstr"
+                      length="50"
+                      name="RUNS" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Push Data to SSMS\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Push Data to SSMS\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Push Data to SSMS\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Push Data to SSMS\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Push Data to SSMS\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Push Data to SSMS\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Push Data to SSMS.Paths[Flat File Source Output]"
+              endId="Package\Push Data to SSMS\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Flat File Source Output"
+              startId="Package\Push Data to SSMS\Flat File Source.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate Challenge 390 Input"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{BA942B2B-8C06-4448-85F5-259583FCD743}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate Challenge 390 Input"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{75210601-DAB0-472E-854E-0793CB6D9955}"
+          SQLTask:SqlStatementSource="truncate table [dbo].[CHALLENGE_390_INPUT]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate Challenge 390 Output"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{93651257-9C4B-487F-9AA0-1FCA38BD7C03}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate Challenge 390 Output"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{75210601-DAB0-472E-854E-0793CB6D9955}"
+          SQLTask:SqlStatementSource="truncate table [dbo].[CHALLENGE_390_OUTPUT]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{59CA6939-8C8F-476A-A6CD-E067E722585C}"
+      DTS:From="Package\Truncate Challenge 390 Input"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Push Data to SSMS" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{8ED2524C-6594-4155-8523-E891035C7281}"
+      DTS:From="Package\Push Data to SSMS"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Truncate Challenge 390 Output" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{215D06A7-3066-43C8-8EE0-D1ED70629A08}"
+      DTS:From="Package\Truncate Challenge 390 Output"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Challenge 390" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="215.2,41.6"
+          Id="Package\Truncate Challenge 390 Input"
+          TopLeft="65.8333297363586,224.466665105754" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Push Data to SSMS"
+          TopLeft="70.8333294631708,299.866664581431" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="173.433329736359,266.066665105754">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-17.4000002731879,33.7999994756779"
+              Start="0,0"
+              End="-17.4000002731879,26.2999994756779">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.8999997378389" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12.8999997378389"
+                    Point2="0,16.8999997378389"
+                    Point3="-4,16.8999997378389" />
+                  <mssgle:LineSegment
+                    End="-13.4000002731879,16.8999997378389" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-13.4000002731879,16.8999997378389"
+                    Point2="-17.4000002731879,16.8999997378389"
+                    Point3="-17.4000002731879,20.8999997378389" />
+                  <mssgle:LineSegment
+                    End="-17.4000002731879,26.2999994756779" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="223.2,41.6"
+          Id="Package\Truncate Challenge 390 Output"
+          TopLeft="66.6666630241607,381.333330681589" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="156.033329463171,341.466664581431">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="22.2333335609899,39.8666661001576"
+              Start="0,0"
+              End="22.2333335609899,32.3666661001576">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.9333330500788" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.9333330500788"
+                    Point2="0,19.9333330500788"
+                    Point3="4,19.9333330500788" />
+                  <mssgle:LineSegment
+                    End="18.2333335609899,19.9333330500788" />
+                  <mssgle:CubicBezierSegment
+                    Point1="18.2333335609899,19.9333330500788"
+                    Point2="22.2333335609899,19.9333330500788"
+                    Point3="22.2333335609899,23.9333330500788" />
+                  <mssgle:LineSegment
+                    End="22.2333335609899,32.3666661001576" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="145.6,41.6"
+          Id="Package\Challenge 390"
+          TopLeft="74.9999959021807,456.733330157267" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="178.266663024161,422.933330681589">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-30.46666712198,33.7999994756778"
+              Start="0,0"
+              End="-30.46666712198,26.2999994756778">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.8999997378389" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12.8999997378389"
+                    Point2="0,16.8999997378389"
+                    Point3="-4,16.8999997378389" />
+                  <mssgle:LineSegment
+                    End="-26.46666712198,16.8999997378389" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-26.46666712198,16.8999997378389"
+                    Point2="-30.46666712198,16.8999997378389"
+                    Point3="-30.46666712198,20.8999997378389" />
+                  <mssgle:LineSegment
+                    End="-30.46666712198,26.2999994756778" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Push Data to SSMS">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="151.2,41.6"
+          Id="Package\Push Data to SSMS\Flat File Source"
+          TopLeft="101.999999374151,166.999998405576" />
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\Push Data to SSMS\OLE DB Destination"
+          TopLeft="97.9999985396862,287.999995708466" />
+        <EdgeLayout
+          Id="Package\Push Data to SSMS.Paths[Flat File Source Output]"
+          TopLeft="180.599998956919,208.599998405576">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,79.3999973028899"
+              Start="0,0"
+              End="0,71.8999973028899">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,71.8999973028899" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Push Data to SSMS\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Challenge 390">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="153.6,41.6"
+          Id="Package\Challenge 390\Conditional Split"
+          TopLeft="339.166661612689,171.499997444451" />
+        <NodeLayout
+          Size="152,41.6"
+          Id="Package\Challenge 390\OLE DB Source"
+          TopLeft="339.999994933605,84.9999987334013" />
+        <EdgeLayout
+          Id="Package\Challenge 390.Paths[OLE DB Source Output]"
+          TopLeft="415.983328273147,126.599998733401">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44.8999987110495"
+              Start="0,0"
+              End="0,37.3999987110495">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.3999987110495" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="126.4,41.6"
+          Id="Package\Challenge 390\Aggregate"
+          TopLeft="331.999995052815,327.999995112419" />
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\Challenge 390\Derived Column"
+          TopLeft="330.1666617468,251.499996252358" />
+        <EdgeLayout
+          Id="Package\Challenge 390.Paths[Derived Column Output]"
+          TopLeft="406.5666617468,293.099996252358">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-11.3666666939853,34.899998860061"
+              Start="0,0"
+              End="-11.3666666939853,27.399998860061">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.4499994300305" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.4499994300305"
+                    Point2="0,17.4499994300305"
+                    Point3="-4,17.4499994300305" />
+                  <mssgle:LineSegment
+                    End="-7.36666669398534,17.4499994300305" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-7.36666669398534,17.4499994300305"
+                    Point2="-11.3666666939853,17.4499994300305"
+                    Point3="-11.3666666939853,21.4499994300305" />
+                  <mssgle:LineSegment
+                    End="-11.3666666939853,27.399998860061" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="97.6,41.6"
+          Id="Package\Challenge 390\Sort"
+          TopLeft="332.999995037913,399.999994039536" />
+        <EdgeLayout
+          Id="Package\Challenge 390.Paths[Aggregate Output 1]"
+          TopLeft="395.199995052815,369.599995112419">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-13.4000000149011,30.3999989271164"
+              Start="0,0"
+              End="-13.4000000149011,22.8999989271164">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.1999994635582" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.1999994635582"
+                    Point2="0,15.1999994635582"
+                    Point3="-4,15.1999994635582" />
+                  <mssgle:LineSegment
+                    End="-9.40000001490114,15.1999994635582" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-9.40000001490114,15.1999994635582"
+                    Point2="-13.4000000149011,15.1999994635582"
+                    Point3="-13.4000000149011,19.1999994635582" />
+                  <mssgle:LineSegment
+                    End="-13.4000000149011,22.8999989271164" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\Challenge 390\OLE DB Destination"
+          TopLeft="331.999995052815,477.999992877245" />
+        <EdgeLayout
+          Id="Package\Challenge 390.Paths[Sort Output]"
+          TopLeft="381.799995037913,441.599994039536">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="35.8000000149011,36.3999988377095"
+              Start="0,0"
+              End="35.8000000149011,28.8999988377095">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.1999994188548" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.1999994188548"
+                    Point2="0,18.1999994188548"
+                    Point3="4,18.1999994188548" />
+                  <mssgle:LineSegment
+                    End="31.8000000149011,18.1999994188548" />
+                  <mssgle:CubicBezierSegment
+                    Point1="31.8000000149011,18.1999994188548"
+                    Point2="35.8000000149011,18.1999994188548"
+                    Point3="35.8000000149011,22.1999994188548" />
+                  <mssgle:LineSegment
+                    End="35.8000000149011,28.8999988377095" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="9.90000000745056,23.1999994188548,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="Derived Column - Replaces '*', 'DNB', 'TDNB' with blanks"
+          ParentId="Package\Challenge 390"
+          FontInfo="{assembly:Null}"
+          Size="326.4,60"
+          Id="589e0bb3-fc18-4f00-a3a6-e4a5442ddce8"
+          TopLeft="0.66666665673273,250.833329595625" />
+        <EdgeLayout
+          Id="Package\Challenge 390.Paths[USA Team]"
+          TopLeft="415.96666161269,213.099997444451">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-9.39999986588958,38.3999988079072"
+              Start="0,0"
+              End="-9.39999986588958,30.8999988079072">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.1999994039536" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.1999994039536"
+                    Point2="0,19.1999994039536"
+                    Point3="-4,19.1999994039536" />
+                  <mssgle:LineSegment
+                    End="-5.39999986588958,19.1999994039536" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-5.39999986588958,19.1999994039536"
+                    Point2="-9.39999986588958,19.1999994039536"
+                    Point3="-9.39999986588958,23.1999994039536" />
+                  <mssgle:LineSegment
+                    End="-9.39999986588958,30.8999988079072" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-28.0670116516948,24.1999994039536,46.7340234375,9.5537109375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Challenge 390\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Challenge 390\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
