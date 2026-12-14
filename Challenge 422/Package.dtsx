@@ -11,8 +11,8 @@
   DTS:LocaleID="2057"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="10"
-  DTS:VersionGUID="{EB88A0E8-F59B-4B4F-A95E-20E9F5DD2563}">
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{2F79CF35-06F9-4E4A-979B-014A1A6F0DC9}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -720,13 +720,13 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
-      DTS:refId="Package\Push inputs to database"
+      DTS:refId="Package\Push inputs to database, convert data type"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{B6321CF2-9CC8-470D-84ED-37C30EB2ED94}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
-      DTS:ObjectName="Push inputs to database"
+      DTS:ObjectName="Push inputs to database, convert data type"
       DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
       <DTS:Variables />
       <DTS:ObjectData>
@@ -734,7 +734,7 @@
           version="1">
           <components>
             <component
-              refId="Package\Push inputs to database\Data Conversion"
+              refId="Package\Push inputs to database, convert data type\Data Conversion"
               componentClassID="Microsoft.DataConvert"
               contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Data Conversion"
@@ -742,33 +742,58 @@
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\Push inputs to database\Data Conversion.Inputs[Data Conversion Input]"
+                  refId="Package\Push inputs to database, convert data type\Data Conversion.Inputs[Data Conversion Input]"
                   name="Data Conversion Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Push inputs to database\Data Conversion.Inputs[Data Conversion Input].Columns[AverageTemperature]"
+                      refId="Package\Push inputs to database, convert data type\Data Conversion.Inputs[Data Conversion Input].Columns[AverageTemperature]"
                       cachedDataType="wstr"
                       cachedLength="50"
                       cachedName="AverageTemperature"
-                      lineageId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[AverageTemperature]" />
+                      lineageId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[AverageTemperature]" />
+                    <inputColumn
+                      refId="Package\Push inputs to database, convert data type\Data Conversion.Inputs[Data Conversion Input].Columns[dt]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="dt"
+                      lineageId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[dt]" />
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\Push inputs to database\Data Conversion.Outputs[Data Conversion Output]"
+                  refId="Package\Push inputs to database, convert data type\Data Conversion.Outputs[Data Conversion Output]"
                   exclusionGroup="1"
                   name="Data Conversion Output"
-                  synchronousInputId="Package\Push inputs to database\Data Conversion.Inputs[Data Conversion Input]">
+                  synchronousInputId="Package\Push inputs to database, convert data type\Data Conversion.Inputs[Data Conversion Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Push inputs to database\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of AverageTemperature]"
-                      dataType="wstr"
+                      refId="Package\Push inputs to database, convert data type\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of dt]"
+                      dataType="dbDate"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      length="50"
-                      lineageId="Package\Push inputs to database\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of AverageTemperature]"
+                      lineageId="Package\Push inputs to database, convert data type\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of dt]"
+                      name="Copy of dt"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[dt]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Push inputs to database, convert data type\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of AverageTemperature]"
+                      dataType="r4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Push inputs to database, convert data type\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of AverageTemperature]"
                       name="Copy of AverageTemperature"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -776,7 +801,7 @@
                           containsID="true"
                           dataType="System.Int32"
                           description="Specifies the input column used as the source of data for the conversion."
-                          name="SourceInputColumnLineageID">#{Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[AverageTemperature]}</property>
+                          name="SourceInputColumnLineageID">#{Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[AverageTemperature]}</property>
                         <property
                           dataType="System.Boolean"
                           description="Indicates whether the column uses the faster, locale-neutral parsing routines."
@@ -787,22 +812,22 @@
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\Push inputs to database\Data Conversion.Outputs[Data Conversion Error Output]"
+                  refId="Package\Push inputs to database, convert data type\Data Conversion.Outputs[Data Conversion Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Data Conversion Error Output"
-                  synchronousInputId="Package\Push inputs to database\Data Conversion.Inputs[Data Conversion Input]">
+                  synchronousInputId="Package\Push inputs to database, convert data type\Data Conversion.Inputs[Data Conversion Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Push inputs to database\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      refId="Package\Push inputs to database, convert data type\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Push inputs to database\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      lineageId="Package\Push inputs to database, convert data type\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Push inputs to database\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      refId="Package\Push inputs to database, convert data type\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Push inputs to database\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\Push inputs to database, convert data type\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -811,7 +836,7 @@
               </outputs>
             </component>
             <component
-              refId="Package\Push inputs to database\Flat File Source"
+              refId="Package\Push inputs to database, convert data type\Flat File Source"
               componentClassID="Microsoft.FlatFileSource"
               contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
               description="Flat File Source"
@@ -831,24 +856,24 @@
               </properties>
               <connections>
                 <connection
-                  refId="Package\Push inputs to database\Flat File Source.Connections[FlatFileConnection]"
+                  refId="Package\Push inputs to database, convert data type\Flat File Source.Connections[FlatFileConnection]"
                   connectionManagerID="Package.ConnectionManagers[Challenge 422 CSV]"
                   connectionManagerRefId="Package.ConnectionManagers[Challenge 422 CSV]"
                   name="FlatFileConnection" />
               </connections>
               <outputs>
                 <output
-                  refId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output]"
+                  refId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output]"
                   name="Flat File Source Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[dt]"
+                      refId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[dt]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[dt]"
+                      externalMetadataColumnId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[dt]"
                       length="50"
-                      lineageId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[dt]"
+                      lineageId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[dt]"
                       name="dt"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -863,13 +888,13 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[AverageTemperature]"
+                      refId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[AverageTemperature]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AverageTemperature]"
+                      externalMetadataColumnId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AverageTemperature]"
                       length="50"
-                      lineageId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[AverageTemperature]"
+                      lineageId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[AverageTemperature]"
                       name="AverageTemperature"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -884,13 +909,13 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[AverageTemperatureUncertainty]"
+                      refId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[AverageTemperatureUncertainty]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AverageTemperatureUncertainty]"
+                      externalMetadataColumnId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AverageTemperatureUncertainty]"
                       length="50"
-                      lineageId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[AverageTemperatureUncertainty]"
+                      lineageId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[AverageTemperatureUncertainty]"
                       name="AverageTemperatureUncertainty"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -905,13 +930,13 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[City]"
+                      refId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[City]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[City]"
+                      externalMetadataColumnId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[City]"
                       length="50"
-                      lineageId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[City]"
+                      lineageId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[City]"
                       name="City"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -926,13 +951,13 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[Country]"
+                      refId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[Country]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Country]"
+                      externalMetadataColumnId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Country]"
                       length="50"
-                      lineageId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[Country]"
+                      lineageId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[Country]"
                       name="Country"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -947,13 +972,13 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[Latitude]"
+                      refId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[Latitude]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Latitude]"
+                      externalMetadataColumnId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Latitude]"
                       length="50"
-                      lineageId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[Latitude]"
+                      lineageId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[Latitude]"
                       name="Latitude"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -968,13 +993,13 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[Longitude]"
+                      refId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[Longitude]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Longitude]"
+                      externalMetadataColumnId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Longitude]"
                       length="50"
-                      lineageId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[Longitude]"
+                      lineageId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[Longitude]"
                       name="Longitude"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -992,64 +1017,64 @@
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[dt]"
+                      refId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[dt]"
                       dataType="wstr"
                       length="50"
                       name="dt" />
                     <externalMetadataColumn
-                      refId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AverageTemperature]"
+                      refId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AverageTemperature]"
                       dataType="wstr"
                       length="50"
                       name="AverageTemperature" />
                     <externalMetadataColumn
-                      refId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AverageTemperatureUncertainty]"
+                      refId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AverageTemperatureUncertainty]"
                       dataType="wstr"
                       length="50"
                       name="AverageTemperatureUncertainty" />
                     <externalMetadataColumn
-                      refId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[City]"
+                      refId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[City]"
                       dataType="wstr"
                       length="50"
                       name="City" />
                     <externalMetadataColumn
-                      refId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Country]"
+                      refId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Country]"
                       dataType="wstr"
                       length="50"
                       name="Country" />
                     <externalMetadataColumn
-                      refId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Latitude]"
+                      refId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Latitude]"
                       dataType="wstr"
                       length="50"
                       name="Latitude" />
                     <externalMetadataColumn
-                      refId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Longitude]"
+                      refId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Longitude]"
                       dataType="wstr"
                       length="50"
                       name="Longitude" />
                   </externalMetadataColumns>
                 </output>
                 <output
-                  refId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Error Output]"
+                  refId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Error Output]"
                   isErrorOut="true"
                   name="Flat File Source Error Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      refId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
                       codePage="65001"
                       dataType="text"
                       description="Flat File Source Error Output Column"
-                      lineageId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      lineageId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
                       name="Flat File Source Error Output Column" />
                     <outputColumn
-                      refId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      refId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      lineageId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      refId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -1058,7 +1083,7 @@
               </outputs>
             </component>
             <component
-              refId="Package\Push inputs to database\Output to Server"
+              refId="Package\Push inputs to database, convert data type\Output to Server"
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
               description="OLE DB Destination"
@@ -1115,7 +1140,7 @@
               </properties>
               <connections>
                 <connection
-                  refId="Package\Push inputs to database\Output to Server.Connections[OleDbConnection]"
+                  refId="Package\Push inputs to database, convert data type\Output to Server.Connections[OleDbConnection]"
                   connectionManagerID="Package.ConnectionManagers[localhost alteryx challenges]"
                   connectionManagerRefId="Package.ConnectionManagers[localhost alteryx challenges]"
                   description="The OLE DB runtime connection used to access the database."
@@ -1123,60 +1148,60 @@
               </connections>
               <inputs>
                 <input
-                  refId="Package\Push inputs to database\Output to Server.Inputs[OLE DB Destination Input]"
+                  refId="Package\Push inputs to database, convert data type\Output to Server.Inputs[OLE DB Destination Input]"
                   errorOrTruncationOperation="Insert"
                   errorRowDisposition="FailComponent"
                   hasSideEffects="true"
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Push inputs to database\Output to Server.Inputs[OLE DB Destination Input].Columns[dt]"
+                      refId="Package\Push inputs to database, convert data type\Output to Server.Inputs[OLE DB Destination Input].Columns[dt]"
                       cachedDataType="wstr"
                       cachedLength="50"
                       cachedName="dt"
-                      externalMetadataColumnId="Package\Push inputs to database\Output to Server.Inputs[OLE DB Destination Input].ExternalColumns[dt]"
-                      lineageId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[dt]" />
+                      externalMetadataColumnId="Package\Push inputs to database, convert data type\Output to Server.Inputs[OLE DB Destination Input].ExternalColumns[dt]"
+                      lineageId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[dt]" />
                     <inputColumn
-                      refId="Package\Push inputs to database\Output to Server.Inputs[OLE DB Destination Input].Columns[City]"
+                      refId="Package\Push inputs to database, convert data type\Output to Server.Inputs[OLE DB Destination Input].Columns[City]"
                       cachedDataType="wstr"
                       cachedLength="50"
                       cachedName="City"
-                      externalMetadataColumnId="Package\Push inputs to database\Output to Server.Inputs[OLE DB Destination Input].ExternalColumns[CITY]"
-                      lineageId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[City]" />
+                      externalMetadataColumnId="Package\Push inputs to database, convert data type\Output to Server.Inputs[OLE DB Destination Input].ExternalColumns[CITY]"
+                      lineageId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[City]" />
                     <inputColumn
-                      refId="Package\Push inputs to database\Output to Server.Inputs[OLE DB Destination Input].Columns[Country]"
+                      refId="Package\Push inputs to database, convert data type\Output to Server.Inputs[OLE DB Destination Input].Columns[Country]"
                       cachedDataType="wstr"
                       cachedLength="50"
                       cachedName="Country"
-                      externalMetadataColumnId="Package\Push inputs to database\Output to Server.Inputs[OLE DB Destination Input].ExternalColumns[COUNTRY]"
-                      lineageId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[Country]" />
+                      externalMetadataColumnId="Package\Push inputs to database, convert data type\Output to Server.Inputs[OLE DB Destination Input].ExternalColumns[COUNTRY]"
+                      lineageId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[Country]" />
                     <inputColumn
-                      refId="Package\Push inputs to database\Output to Server.Inputs[OLE DB Destination Input].Columns[AverageTemperature]"
+                      refId="Package\Push inputs to database, convert data type\Output to Server.Inputs[OLE DB Destination Input].Columns[AverageTemperature]"
                       cachedDataType="wstr"
                       cachedLength="50"
                       cachedName="AverageTemperature"
-                      externalMetadataColumnId="Package\Push inputs to database\Output to Server.Inputs[OLE DB Destination Input].ExternalColumns[AVERAGE_TEMPERATURE]"
-                      lineageId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[AverageTemperature]" />
+                      externalMetadataColumnId="Package\Push inputs to database, convert data type\Output to Server.Inputs[OLE DB Destination Input].ExternalColumns[AVERAGE_TEMPERATURE]"
+                      lineageId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[AverageTemperature]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\Push inputs to database\Output to Server.Inputs[OLE DB Destination Input].ExternalColumns[dt]"
+                      refId="Package\Push inputs to database, convert data type\Output to Server.Inputs[OLE DB Destination Input].ExternalColumns[dt]"
                       dataType="wstr"
                       length="50"
                       name="dt" />
                     <externalMetadataColumn
-                      refId="Package\Push inputs to database\Output to Server.Inputs[OLE DB Destination Input].ExternalColumns[AVERAGE_TEMPERATURE]"
+                      refId="Package\Push inputs to database, convert data type\Output to Server.Inputs[OLE DB Destination Input].ExternalColumns[AVERAGE_TEMPERATURE]"
                       dataType="wstr"
                       length="50"
                       name="AVERAGE_TEMPERATURE" />
                     <externalMetadataColumn
-                      refId="Package\Push inputs to database\Output to Server.Inputs[OLE DB Destination Input].ExternalColumns[CITY]"
+                      refId="Package\Push inputs to database, convert data type\Output to Server.Inputs[OLE DB Destination Input].ExternalColumns[CITY]"
                       dataType="wstr"
                       length="50"
                       name="CITY" />
                     <externalMetadataColumn
-                      refId="Package\Push inputs to database\Output to Server.Inputs[OLE DB Destination Input].ExternalColumns[COUNTRY]"
+                      refId="Package\Push inputs to database, convert data type\Output to Server.Inputs[OLE DB Destination Input].ExternalColumns[COUNTRY]"
                       dataType="wstr"
                       length="50"
                       name="COUNTRY" />
@@ -1185,22 +1210,22 @@
               </inputs>
               <outputs>
                 <output
-                  refId="Package\Push inputs to database\Output to Server.Outputs[OLE DB Destination Error Output]"
+                  refId="Package\Push inputs to database, convert data type\Output to Server.Outputs[OLE DB Destination Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="OLE DB Destination Error Output"
-                  synchronousInputId="Package\Push inputs to database\Output to Server.Inputs[OLE DB Destination Input]">
+                  synchronousInputId="Package\Push inputs to database, convert data type\Output to Server.Inputs[OLE DB Destination Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Push inputs to database\Output to Server.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      refId="Package\Push inputs to database, convert data type\Output to Server.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Push inputs to database\Output to Server.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      lineageId="Package\Push inputs to database, convert data type\Output to Server.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Push inputs to database\Output to Server.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      refId="Package\Push inputs to database, convert data type\Output to Server.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Push inputs to database\Output to Server.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\Push inputs to database, convert data type\Output to Server.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -1209,7 +1234,7 @@
               </outputs>
             </component>
             <component
-              refId="Package\Push inputs to database\Replace blanks with zero"
+              refId="Package\Push inputs to database, convert data type\Replace blanks with zero"
               componentClassID="Microsoft.DerivedColumn"
               contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
@@ -1217,18 +1242,18 @@
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\Push inputs to database\Replace blanks with zero.Inputs[Derived Column Input]"
+                  refId="Package\Push inputs to database, convert data type\Replace blanks with zero.Inputs[Derived Column Input]"
                   description="Input to the Derived Column Transformation"
                   name="Derived Column Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Push inputs to database\Replace blanks with zero.Inputs[Derived Column Input].Columns[AverageTemperature]"
+                      refId="Package\Push inputs to database, convert data type\Replace blanks with zero.Inputs[Derived Column Input].Columns[AverageTemperature]"
                       cachedDataType="wstr"
                       cachedLength="50"
                       cachedName="AverageTemperature"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
-                      lineageId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[AverageTemperature]"
+                      lineageId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[AverageTemperature]"
                       truncationRowDisposition="FailComponent"
                       usageType="readWrite">
                       <properties>
@@ -1236,7 +1261,7 @@
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">#{Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[AverageTemperature]} == "" ? NULL(DT_WSTR,50) : #{Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output].Columns[AverageTemperature]}</property>
+                          name="Expression">#{Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[AverageTemperature]} == "" ? NULL(DT_WSTR,50) : #{Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output].Columns[AverageTemperature]}</property>
                         <property
                           containsID="true"
                           dataType="System.String"
@@ -1251,31 +1276,31 @@
               </inputs>
               <outputs>
                 <output
-                  refId="Package\Push inputs to database\Replace blanks with zero.Outputs[Derived Column Output]"
+                  refId="Package\Push inputs to database, convert data type\Replace blanks with zero.Outputs[Derived Column Output]"
                   description="Default Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   name="Derived Column Output"
-                  synchronousInputId="Package\Push inputs to database\Replace blanks with zero.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\Push inputs to database, convert data type\Replace blanks with zero.Inputs[Derived Column Input]">
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\Push inputs to database\Replace blanks with zero.Outputs[Derived Column Error Output]"
+                  refId="Package\Push inputs to database, convert data type\Replace blanks with zero.Outputs[Derived Column Error Output]"
                   description="Error Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Derived Column Error Output"
-                  synchronousInputId="Package\Push inputs to database\Replace blanks with zero.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\Push inputs to database, convert data type\Replace blanks with zero.Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Push inputs to database\Replace blanks with zero.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      refId="Package\Push inputs to database, convert data type\Replace blanks with zero.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Push inputs to database\Replace blanks with zero.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      lineageId="Package\Push inputs to database, convert data type\Replace blanks with zero.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Push inputs to database\Replace blanks with zero.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      refId="Package\Push inputs to database, convert data type\Replace blanks with zero.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Push inputs to database\Replace blanks with zero.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\Push inputs to database, convert data type\Replace blanks with zero.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -1286,20 +1311,20 @@
           </components>
           <paths>
             <path
-              refId="Package\Push inputs to database.Paths[Data Conversion Output]"
-              endId="Package\Push inputs to database\Output to Server.Inputs[OLE DB Destination Input]"
+              refId="Package\Push inputs to database, convert data type.Paths[Data Conversion Output]"
+              endId="Package\Push inputs to database, convert data type\Output to Server.Inputs[OLE DB Destination Input]"
               name="Data Conversion Output"
-              startId="Package\Push inputs to database\Data Conversion.Outputs[Data Conversion Output]" />
+              startId="Package\Push inputs to database, convert data type\Data Conversion.Outputs[Data Conversion Output]" />
             <path
-              refId="Package\Push inputs to database.Paths[Derived Column Output]"
-              endId="Package\Push inputs to database\Data Conversion.Inputs[Data Conversion Input]"
+              refId="Package\Push inputs to database, convert data type.Paths[Derived Column Output]"
+              endId="Package\Push inputs to database, convert data type\Data Conversion.Inputs[Data Conversion Input]"
               name="Derived Column Output"
-              startId="Package\Push inputs to database\Replace blanks with zero.Outputs[Derived Column Output]" />
+              startId="Package\Push inputs to database, convert data type\Replace blanks with zero.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Push inputs to database.Paths[Flat File Source Output]"
-              endId="Package\Push inputs to database\Replace blanks with zero.Inputs[Derived Column Input]"
+              refId="Package\Push inputs to database, convert data type.Paths[Flat File Source Output]"
+              endId="Package\Push inputs to database, convert data type\Replace blanks with zero.Inputs[Derived Column Input]"
               name="Flat File Source Output"
-              startId="Package\Push inputs to database\Flat File Source.Outputs[Flat File Source Output]" />
+              startId="Package\Push inputs to database, convert data type\Flat File Source.Outputs[Flat File Source Output]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -1310,7 +1335,7 @@
       DTS:refId="Package.PrecedenceConstraints[Constraint]"
       DTS:CreationName=""
       DTS:DTSID="{90FF7FEE-7B19-4778-8F8B-F752292D2A9F}"
-      DTS:From="Package\Push inputs to database"
+      DTS:From="Package\Push inputs to database, convert data type"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint"
       DTS:To="Package\challenge 422 output 1" />
@@ -1318,7 +1343,7 @@
       DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
       DTS:CreationName=""
       DTS:DTSID="{4FF71FB5-158F-4046-9D64-28EB95B76E92}"
-      DTS:From="Package\Push inputs to database"
+      DTS:From="Package\Push inputs to database, convert data type"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 1"
       DTS:To="Package\challenge 422 output 2" />
@@ -1344,35 +1369,35 @@
           Id="Package\challenge 422 output 2"
           TopLeft="347.499981013438,196.733331965274" />
         <NodeLayout
-          Size="189.6,41.6"
-          Id="Package\Push inputs to database"
+          Size="275.2,41.6"
+          Id="Package\Push inputs to database, convert data type"
           TopLeft="309.166649774545,29.4666664617592" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="373.699983107878,71.0666664617592">
+          TopLeft="402.233316441212,71.0666664617592">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-269.09998351766,125.099998879036"
+              EndConnector="-297.633316850994,125.099998879036"
               Start="0,0"
-              End="-269.09998351766,117.599998879036">
+              End="-297.633316850994,117.599998879036">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,46.6681167007977" />
+                    End="0,46.4738723800965" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,46.6681167007977"
-                    Point2="0,50.6681167007977"
-                    Point3="-4,50.6681167007977" />
+                    Point1="0,46.4738723800965"
+                    Point2="0,50.4738723800965"
+                    Point3="-4,50.4738723800965" />
                   <mssgle:LineSegment
-                    End="-265.09998351766,50.6681167007977" />
+                    End="-293.633316850994,50.4738723800965" />
                   <mssgle:CubicBezierSegment
-                    Point1="-265.09998351766,50.6681167007977"
-                    Point2="-269.09998351766,50.6681167007977"
-                    Point3="-269.09998351766,54.6681167007977" />
+                    Point1="-293.633316850994,50.4738723800965"
+                    Point2="-297.633316850994,50.4738723800965"
+                    Point3="-297.633316850994,54.4738723800965" />
                   <mssgle:LineSegment
-                    End="-269.09998351766,117.599998879036" />
+                    End="-297.633316850994,117.599998879036" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1383,18 +1408,30 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="436.666648727325,71.0666664617592">
+          TopLeft="491.299983107878,71.0666664617592">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,125.666665503515"
+              EndConnector="-52.2000020944404,125.666665503515"
               Start="0,0"
-              End="0,118.166665503515">
+              End="-52.2000020944404,118.166665503515">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,118.166665503515" />
+                    End="0,46.7025043476609" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,46.7025043476609"
+                    Point2="0,50.7025043476609"
+                    Point3="-4,50.7025043476609" />
+                  <mssgle:LineSegment
+                    End="-48.2000020944404,50.7025043476609" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-48.2000020944404,50.7025043476609"
+                    Point2="-52.2000020944404,50.7025043476609"
+                    Point3="-52.2000020944404,54.7025043476609" />
+                  <mssgle:LineSegment
+                    End="-52.2000020944404,118.166665503515" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1565,40 +1602,40 @@
     </Properties>
   </PipelineComponentMetadata>
   <TaskHost
-    design-time-name="Package\Push inputs to database">
+    design-time-name="Package\Push inputs to database, convert data type">
     <LayoutInfo>
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="154.4,41.6"
-          Id="Package\Push inputs to database\Output to Server"
+          Id="Package\Push inputs to database, convert data type\Output to Server"
           TopLeft="69.9999989569188,308.999995395541" />
         <NodeLayout
           Size="151.2,41.6"
-          Id="Package\Push inputs to database\Flat File Source"
+          Id="Package\Push inputs to database, convert data type\Flat File Source"
           TopLeft="66.9999990016222,54.9999991804361" />
         <NodeLayout
           Size="193.6,41.6"
-          Id="Package\Push inputs to database\Replace blanks with zero"
-          TopLeft="49.999999254942,151.266666512026" />
+          Id="Package\Push inputs to database, convert data type\Replace blanks with zero"
+          TopLeft="48.9999992698431,154.266666467322" />
         <NodeLayout
           Size="156,41.6"
-          Id="Package\Push inputs to database\Data Conversion"
+          Id="Package\Push inputs to database, convert data type\Data Conversion"
           TopLeft="68.9999989718198,234.599998018146" />
         <EdgeLayout
-          Id="Package\Push inputs to database.Paths[Derived Column Output]"
-          TopLeft="146.899999113381,192.866666512026">
+          Id="Package\Push inputs to database, convert data type.Paths[Derived Column Output]"
+          TopLeft="146.399999120831,195.866666467322">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,41.7333315061198"
+              EndConnector="0,38.7333315508233"
               Start="0,0"
-              End="0,34.2333315061198">
+              End="0,31.2333315508233">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,34.2333315061198" />
+                    End="0,31.2333315508233" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1608,19 +1645,19 @@
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Push inputs to database.Paths[Flat File Source Output]"
-          TopLeft="144.699999128282,96.5999991804361">
+          Id="Package\Push inputs to database, convert data type.Paths[Flat File Source Output]"
+          TopLeft="144.199999135733,96.5999991804361">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,54.6666673315897"
+              EndConnector="0,57.6666672868862"
               Start="0,0"
-              End="0,47.1666673315897">
+              End="0,50.1666672868862">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,47.1666673315897" />
+                    End="0,50.1666672868862" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1630,7 +1667,7 @@
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Push inputs to database.Paths[Data Conversion Output]"
+          Id="Package\Push inputs to database, convert data type.Paths[Data Conversion Output]"
           TopLeft="147.099998964369,276.199998018146">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -1655,7 +1692,7 @@
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Push inputs to database\Output to Server">
+    design-time-name="Package\Push inputs to database, convert data type\Output to Server">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
