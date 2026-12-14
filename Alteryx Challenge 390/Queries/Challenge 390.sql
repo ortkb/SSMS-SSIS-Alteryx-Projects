@@ -13,6 +13,7 @@ CREATE TABLE CHALLENGE_390_OUTPUT(
 )
 ;
 
-select * from CHALLENGE_390_INPUT;
+select * from CHALLENGE_390_INPUT
+order by runs desc;
 
 select top(5) * from CHALLENGE_390_OUTPUT;
