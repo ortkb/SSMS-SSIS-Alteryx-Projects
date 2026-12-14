@@ -11,8 +11,8 @@
   DTS:LocaleID="2057"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="11"
-  DTS:VersionGUID="{2F79CF35-06F9-4E4A-979B-014A1A6F0DC9}">
+  DTS:VersionBuild="19"
+  DTS:VersionGUID="{F55C59EB-3758-4134-ADF1-2FA4908FEEBB}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -130,49 +130,49 @@
           version="1">
           <components>
             <component
-              refId="Package\challenge 422 output 1\Conditional Split"
+              refId="Package\challenge 422 output 1\Avg Temp Greater or Equal to 25"
               componentClassID="Microsoft.ConditionalSplit"
               contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
-              name="Conditional Split"
+              name="Avg Temp Greater or Equal to 25"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\challenge 422 output 1\Conditional Split.Inputs[Conditional Split Input]"
+                  refId="Package\challenge 422 output 1\Avg Temp Greater or Equal to 25.Inputs[Conditional Split Input]"
                   description="Input to the Conditional Split Transformation"
                   name="Conditional Split Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\challenge 422 output 1\Conditional Split.Inputs[Conditional Split Input].Columns[AVERAGE_TEMPERATURE]"
-                      cachedDataType="r4"
+                      refId="Package\challenge 422 output 1\Avg Temp Greater or Equal to 25.Inputs[Conditional Split Input].Columns[AVERAGE_TEMPERATURE]"
+                      cachedDataType="r8"
                       cachedName="AVERAGE_TEMPERATURE"
-                      lineageId="Package\challenge 422 output 1\Data Conversion.Outputs[Data Conversion Output].Columns[AVERAGE_TEMPERATURE]" />
+                      lineageId="Package\challenge 422 output 1\Avg Temp per City.Outputs[Aggregate Output 1].Columns[AVERAGE_TEMPERATURE]" />
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\challenge 422 output 1\Conditional Split.Outputs[Avg Temp Greater or Equal to 25]"
+                  refId="Package\challenge 422 output 1\Avg Temp Greater or Equal to 25.Outputs[Avg Temp Greater or Equal to 25]"
                   description="Output 1 of the Conditional Split Transformation"
                   errorOrTruncationOperation="Computation"
                   errorRowDisposition="FailComponent"
                   exclusionGroup="1"
                   name="Avg Temp Greater or Equal to 25"
-                  synchronousInputId="Package\challenge 422 output 1\Conditional Split.Inputs[Conditional Split Input]"
+                  synchronousInputId="Package\challenge 422 output 1\Avg Temp Greater or Equal to 25.Inputs[Conditional Split Input]"
                   truncationRowDisposition="FailComponent">
                   <properties>
                     <property
                       containsID="true"
                       dataType="System.String"
                       description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
-                      name="Expression">#{Package\challenge 422 output 1\Data Conversion.Outputs[Data Conversion Output].Columns[AVERAGE_TEMPERATURE]} &gt;= 25</property>
+                      name="Expression">#{Package\challenge 422 output 1\Avg Temp per City.Outputs[Aggregate Output 1].Columns[AVERAGE_TEMPERATURE]} &gt;= 25</property>
                     <property
                       containsID="true"
                       dataType="System.String"
                       description="Specifies the friendly version of the expression. This expression version uses column names."
                       expressionType="Notify"
-                      name="FriendlyExpression">[Data Conversion].AVERAGE_TEMPERATURE &gt;= 25</property>
+                      name="FriendlyExpression">AVERAGE_TEMPERATURE &gt;= 25</property>
                     <property
                       dataType="System.Int32"
                       description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
@@ -181,11 +181,11 @@
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\challenge 422 output 1\Conditional Split.Outputs[Conditional Split Default Output]"
+                  refId="Package\challenge 422 output 1\Avg Temp Greater or Equal to 25.Outputs[Conditional Split Default Output]"
                   description="Default Output of the Conditional Split Transformation"
                   exclusionGroup="1"
                   name="Conditional Split Default Output"
-                  synchronousInputId="Package\challenge 422 output 1\Conditional Split.Inputs[Conditional Split Input]">
+                  synchronousInputId="Package\challenge 422 output 1\Avg Temp Greater or Equal to 25.Inputs[Conditional Split Input]">
                   <properties>
                     <property
                       dataType="System.Boolean"
@@ -194,23 +194,23 @@
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\challenge 422 output 1\Conditional Split.Outputs[Conditional Split Error Output]"
+                  refId="Package\challenge 422 output 1\Avg Temp Greater or Equal to 25.Outputs[Conditional Split Error Output]"
                   description="Error Output of the Conditional Split Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Conditional Split Error Output"
-                  synchronousInputId="Package\challenge 422 output 1\Conditional Split.Inputs[Conditional Split Input]">
+                  synchronousInputId="Package\challenge 422 output 1\Avg Temp Greater or Equal to 25.Inputs[Conditional Split Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\challenge 422 output 1\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      refId="Package\challenge 422 output 1\Avg Temp Greater or Equal to 25.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\challenge 422 output 1\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      lineageId="Package\challenge 422 output 1\Avg Temp Greater or Equal to 25.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\challenge 422 output 1\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      refId="Package\challenge 422 output 1\Avg Temp Greater or Equal to 25.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\challenge 422 output 1\Conditional Split.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\challenge 422 output 1\Avg Temp Greater or Equal to 25.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -219,21 +219,21 @@
               </outputs>
             </component>
             <component
-              refId="Package\challenge 422 output 1\Data Conversion"
-              componentClassID="Microsoft.DataConvert"
-              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
-              description="Data Conversion"
-              name="Data Conversion"
+              refId="Package\challenge 422 output 1\Avg Temp IS NOT NULL"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Avg Temp IS NOT NULL"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\challenge 422 output 1\Data Conversion.Inputs[Data Conversion Input]"
-                  name="Data Conversion Input">
+                  refId="Package\challenge 422 output 1\Avg Temp IS NOT NULL.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\challenge 422 output 1\Data Conversion.Inputs[Data Conversion Input].Columns[AVERAGE_TEMPERATURE]"
-                      cachedDataType="wstr"
-                      cachedLength="50"
+                      refId="Package\challenge 422 output 1\Avg Temp IS NOT NULL.Inputs[Conditional Split Input].Columns[AVERAGE_TEMPERATURE]"
+                      cachedDataType="r8"
                       cachedName="AVERAGE_TEMPERATURE"
                       lineageId="Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].Columns[AVERAGE_TEMPERATURE]" />
                   </inputColumns>
@@ -242,53 +242,224 @@
               </inputs>
               <outputs>
                 <output
-                  refId="Package\challenge 422 output 1\Data Conversion.Outputs[Data Conversion Output]"
+                  refId="Package\challenge 422 output 1\Avg Temp IS NOT NULL.Outputs[avg temp is NOT null]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
                   exclusionGroup="1"
-                  name="Data Conversion Output"
-                  synchronousInputId="Package\challenge 422 output 1\Data Conversion.Inputs[Data Conversion Input]">
+                  name="avg temp is NOT null"
+                  synchronousInputId="Package\challenge 422 output 1\Avg Temp IS NOT NULL.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">![ISNULL](#{Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].Columns[AVERAGE_TEMPERATURE]})</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">!ISNULL(AVERAGE_TEMPERATURE)</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\challenge 422 output 1\Avg Temp IS NOT NULL.Outputs[Conditional Split Default Output]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Conditional Split Default Output"
+                  synchronousInputId="Package\challenge 422 output 1\Avg Temp IS NOT NULL.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\challenge 422 output 1\Avg Temp IS NOT NULL.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\challenge 422 output 1\Avg Temp IS NOT NULL.Inputs[Conditional Split Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\challenge 422 output 1\Data Conversion.Outputs[Data Conversion Output].Columns[AVERAGE_TEMPERATURE]"
-                      dataType="r4"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      lineageId="Package\challenge 422 output 1\Data Conversion.Outputs[Data Conversion Output].Columns[AVERAGE_TEMPERATURE]"
-                      name="AVERAGE_TEMPERATURE"
-                      truncationRowDisposition="FailComponent">
+                      refId="Package\challenge 422 output 1\Avg Temp IS NOT NULL.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\challenge 422 output 1\Avg Temp IS NOT NULL.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\challenge 422 output 1\Avg Temp IS NOT NULL.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\challenge 422 output 1\Avg Temp IS NOT NULL.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\challenge 422 output 1\Avg Temp per City"
+              componentClassID="Microsoft.Aggregate"
+              contactInfo="Aggregate;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+              description="Aggregates data with functions such as Average, Sum, Count, Max, and Min. For example, group data to compute the sum of sales per product or the average visits per day."
+              name="Avg Temp per City"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                  name="KeyScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                  name="Keys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the approximate number of distinct values in a column that the aggregation counts distinctly. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no CountDistinctScale value is used."
+                  name="CountDistinctScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the exact number of distinct values in a column that the aggregation counts distinctly. If a CountDistinctScale value is specified, the value in CountDistinctKeys takes precedence."
+                  name="CountDistinctKeys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage by which memory can be extended during the aggregation. Valid values are between 1 and 100."
+                  name="AutoExtendFactor">25</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\challenge 422 output 1\Avg Temp per City.Inputs[Aggregate Input 1]"
+                  name="Aggregate Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\challenge 422 output 1\Avg Temp per City.Inputs[Aggregate Input 1].Columns[AVERAGE_TEMPERATURE]"
+                      cachedDataType="r8"
+                      cachedName="AVERAGE_TEMPERATURE"
+                      lineageId="Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].Columns[AVERAGE_TEMPERATURE]" />
+                    <inputColumn
+                      refId="Package\challenge 422 output 1\Avg Temp per City.Inputs[Aggregate Input 1].Columns[CITY]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="CITY"
+                      lineageId="Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].Columns[CITY]" />
+                    <inputColumn
+                      refId="Package\challenge 422 output 1\Avg Temp per City.Inputs[Aggregate Input 1].Columns[COUNTRY]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="COUNTRY"
+                      lineageId="Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].Columns[COUNTRY]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\challenge 422 output 1\Avg Temp per City.Outputs[Aggregate Output 1]"
+                  name="Aggregate Output 1">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                      name="KeyScale"
+                      typeConverter="KeyScaleType">0</property>
+                    <property
+                      dataType="System.Null"
+                      description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                      name="Keys" />
+                  </properties>
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\challenge 422 output 1\Avg Temp per City.Outputs[Aggregate Output 1].Columns[AVERAGE_TEMPERATURE]"
+                      dataType="r8"
+                      lineageId="Package\challenge 422 output 1\Avg Temp per City.Outputs[Aggregate Output 1].Columns[AVERAGE_TEMPERATURE]"
+                      name="AVERAGE_TEMPERATURE">
                       <properties>
                         <property
                           containsID="true"
                           dataType="System.Int32"
-                          description="Specifies the input column used as the source of data for the conversion."
-                          name="SourceInputColumnLineageID">#{Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].Columns[AVERAGE_TEMPERATURE]}</property>
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].Columns[AVERAGE_TEMPERATURE]}</property>
                         <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                          name="FastParse">false</property>
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">5</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
                       </properties>
                     </outputColumn>
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-                <output
-                  refId="Package\challenge 422 output 1\Data Conversion.Outputs[Data Conversion Error Output]"
-                  exclusionGroup="1"
-                  isErrorOut="true"
-                  name="Data Conversion Error Output"
-                  synchronousInputId="Package\challenge 422 output 1\Data Conversion.Inputs[Data Conversion Input]">
-                  <outputColumns>
                     <outputColumn
-                      refId="Package\challenge 422 output 1\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\challenge 422 output 1\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
+                      refId="Package\challenge 422 output 1\Avg Temp per City.Outputs[Aggregate Output 1].Columns[CITY]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\challenge 422 output 1\Avg Temp per City.Outputs[Aggregate Output 1].Columns[CITY]"
+                      name="CITY">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].Columns[CITY]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
                     <outputColumn
-                      refId="Package\challenge 422 output 1\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\challenge 422 output 1\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
+                      refId="Package\challenge 422 output 1\Avg Temp per City.Outputs[Aggregate Output 1].Columns[COUNTRY]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\challenge 422 output 1\Avg Temp per City.Outputs[Aggregate Output 1].Columns[COUNTRY]"
+                      name="COUNTRY">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].Columns[COUNTRY]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
                   </outputColumns>
                   <externalMetadataColumns />
                 </output>
@@ -372,20 +543,20 @@
                       cachedLength="50"
                       cachedName="CITY"
                       externalMetadataColumnId="Package\challenge 422 output 1\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CITY]"
-                      lineageId="Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].Columns[CITY]" />
+                      lineageId="Package\challenge 422 output 1\Avg Temp per City.Outputs[Aggregate Output 1].Columns[CITY]" />
                     <inputColumn
                       refId="Package\challenge 422 output 1\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[AVERAGE_TEMPERATURE]"
-                      cachedDataType="r4"
+                      cachedDataType="r8"
                       cachedName="AVERAGE_TEMPERATURE"
                       externalMetadataColumnId="Package\challenge 422 output 1\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AVERAGE_TEMPERATURE]"
-                      lineageId="Package\challenge 422 output 1\Data Conversion.Outputs[Data Conversion Output].Columns[AVERAGE_TEMPERATURE]" />
+                      lineageId="Package\challenge 422 output 1\Avg Temp per City.Outputs[Aggregate Output 1].Columns[AVERAGE_TEMPERATURE]" />
                     <inputColumn
                       refId="Package\challenge 422 output 1\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[COUNTRY]"
                       cachedDataType="wstr"
                       cachedLength="50"
                       cachedName="COUNTRY"
                       externalMetadataColumnId="Package\challenge 422 output 1\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[COUNTRY]"
-                      lineageId="Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].Columns[COUNTRY]" />
+                      lineageId="Package\challenge 422 output 1\Avg Temp per City.Outputs[Aggregate Output 1].Columns[COUNTRY]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -494,21 +665,19 @@
                   <outputColumns>
                     <outputColumn
                       refId="Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].Columns[dt]"
-                      dataType="wstr"
+                      dataType="dbDate"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[dt]"
-                      length="50"
                       lineageId="Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].Columns[dt]"
                       name="dt"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
                       refId="Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].Columns[AVERAGE_TEMPERATURE]"
-                      dataType="wstr"
+                      dataType="r8"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AVERAGE_TEMPERATURE]"
-                      length="50"
                       lineageId="Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].Columns[AVERAGE_TEMPERATURE]"
                       name="AVERAGE_TEMPERATURE"
                       truncationRowDisposition="FailComponent" />
@@ -537,13 +706,11 @@
                     isUsed="True">
                     <externalMetadataColumn
                       refId="Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[dt]"
-                      dataType="wstr"
-                      length="50"
+                      dataType="dbDate"
                       name="dt" />
                     <externalMetadataColumn
                       refId="Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AVERAGE_TEMPERATURE]"
-                      dataType="wstr"
-                      length="50"
+                      dataType="r8"
                       name="AVERAGE_TEMPERATURE" />
                     <externalMetadataColumn
                       refId="Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CITY]"
@@ -564,14 +731,12 @@
                   <outputColumns>
                     <outputColumn
                       refId="Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[dt]"
-                      dataType="wstr"
-                      length="50"
+                      dataType="dbDate"
                       lineageId="Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[dt]"
                       name="dt" />
                     <outputColumn
                       refId="Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AVERAGE_TEMPERATURE]"
-                      dataType="wstr"
-                      length="50"
+                      dataType="r8"
                       lineageId="Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AVERAGE_TEMPERATURE]"
                       name="AVERAGE_TEMPERATURE" />
                     <outputColumn
@@ -603,101 +768,26 @@
                 </output>
               </outputs>
             </component>
-            <component
-              refId="Package\challenge 422 output 1\Replace blanks with zero"
-              componentClassID="Microsoft.DerivedColumn"
-              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
-              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
-              name="Replace blanks with zero"
-              usesDispositions="true">
-              <inputs>
-                <input
-                  refId="Package\challenge 422 output 1\Replace blanks with zero.Inputs[Derived Column Input]"
-                  description="Input to the Derived Column Transformation"
-                  name="Derived Column Input">
-                  <inputColumns>
-                    <inputColumn
-                      refId="Package\challenge 422 output 1\Replace blanks with zero.Inputs[Derived Column Input].Columns[AVERAGE_TEMPERATURE]"
-                      cachedDataType="wstr"
-                      cachedLength="50"
-                      cachedName="AVERAGE_TEMPERATURE"
-                      errorOrTruncationOperation="Computation"
-                      errorRowDisposition="FailComponent"
-                      lineageId="Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].Columns[AVERAGE_TEMPERATURE]"
-                      truncationRowDisposition="FailComponent"
-                      usageType="readWrite">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Expression"
-                          name="Expression">#{Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].Columns[AVERAGE_TEMPERATURE]} == "" ? "0" : #{Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output].Columns[AVERAGE_TEMPERATURE]}</property>
-                        <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Friendly Expression"
-                          expressionType="Notify"
-                          name="FriendlyExpression">AVERAGE_TEMPERATURE == "" ? "0" : AVERAGE_TEMPERATURE</property>
-                      </properties>
-                    </inputColumn>
-                  </inputColumns>
-                  <externalMetadataColumns />
-                </input>
-              </inputs>
-              <outputs>
-                <output
-                  refId="Package\challenge 422 output 1\Replace blanks with zero.Outputs[Derived Column Output]"
-                  description="Default Output of the Derived Column Transformation"
-                  exclusionGroup="1"
-                  name="Derived Column Output"
-                  synchronousInputId="Package\challenge 422 output 1\Replace blanks with zero.Inputs[Derived Column Input]">
-                  <externalMetadataColumns />
-                </output>
-                <output
-                  refId="Package\challenge 422 output 1\Replace blanks with zero.Outputs[Derived Column Error Output]"
-                  description="Error Output of the Derived Column Transformation"
-                  exclusionGroup="1"
-                  isErrorOut="true"
-                  name="Derived Column Error Output"
-                  synchronousInputId="Package\challenge 422 output 1\Replace blanks with zero.Inputs[Derived Column Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\challenge 422 output 1\Replace blanks with zero.Outputs[Derived Column Error Output].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\challenge 422 output 1\Replace blanks with zero.Outputs[Derived Column Error Output].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
-                    <outputColumn
-                      refId="Package\challenge 422 output 1\Replace blanks with zero.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\challenge 422 output 1\Replace blanks with zero.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
           </components>
           <paths>
+            <path
+              refId="Package\challenge 422 output 1.Paths[Aggregate Output 1]"
+              endId="Package\challenge 422 output 1\Avg Temp Greater or Equal to 25.Inputs[Conditional Split Input]"
+              name="Aggregate Output 1"
+              startId="Package\challenge 422 output 1\Avg Temp per City.Outputs[Aggregate Output 1]" />
             <path
               refId="Package\challenge 422 output 1.Paths[Avg Temp Greater or Equal to 25]"
               endId="Package\challenge 422 output 1\OLE DB Destination.Inputs[OLE DB Destination Input]"
               name="Avg Temp Greater or Equal to 25"
-              startId="Package\challenge 422 output 1\Conditional Split.Outputs[Avg Temp Greater or Equal to 25]" />
+              startId="Package\challenge 422 output 1\Avg Temp Greater or Equal to 25.Outputs[Avg Temp Greater or Equal to 25]" />
             <path
-              refId="Package\challenge 422 output 1.Paths[Data Conversion Output]"
-              endId="Package\challenge 422 output 1\Conditional Split.Inputs[Conditional Split Input]"
-              name="Data Conversion Output"
-              startId="Package\challenge 422 output 1\Data Conversion.Outputs[Data Conversion Output]" />
-            <path
-              refId="Package\challenge 422 output 1.Paths[Derived Column Output]"
-              endId="Package\challenge 422 output 1\Data Conversion.Inputs[Data Conversion Input]"
-              name="Derived Column Output"
-              startId="Package\challenge 422 output 1\Replace blanks with zero.Outputs[Derived Column Output]" />
+              refId="Package\challenge 422 output 1.Paths[avg temp is NOT null]"
+              endId="Package\challenge 422 output 1\Avg Temp per City.Inputs[Aggregate Input 1]"
+              name="avg temp is NOT null"
+              startId="Package\challenge 422 output 1\Avg Temp IS NOT NULL.Outputs[avg temp is NOT null]" />
             <path
               refId="Package\challenge 422 output 1.Paths[OLE DB Source Output]"
-              endId="Package\challenge 422 output 1\Replace blanks with zero.Inputs[Derived Column Input]"
+              endId="Package\challenge 422 output 1\Avg Temp IS NOT NULL.Inputs[Conditional Split Input]"
               name="OLE DB Source Output"
               startId="Package\challenge 422 output 1\OLE DB Source.Outputs[OLE DB Source Output]" />
           </paths>
@@ -708,6 +798,7 @@
       DTS:refId="Package\challenge 422 output 2"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
+      DTS:Disabled="True"
       DTS:DTSID="{6D292EF9-ECD2-404F-BFFE-8DF3D8782AD7}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
@@ -1449,75 +1540,83 @@
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="156,41.6"
-          Id="Package\challenge 422 output 1\Data Conversion"
-          TopLeft="129.999992897113,171.599998806715" />
-        <NodeLayout
           Size="152,41.6"
           Id="Package\challenge 422 output 1\OLE DB Source"
-          TopLeft="134.999992623925,13.8666665702395" />
+          TopLeft="133.333326048321,18.1999998734394" />
         <NodeLayout
           Size="171.2,41.6"
           Id="Package\challenge 422 output 1\OLE DB Destination"
-          TopLeft="143.333325501946,318.933331115511" />
+          TopLeft="144.166658789748,372.66666407519" />
         <NodeLayout
-          Size="193.6,41.6"
-          Id="Package\challenge 422 output 1\Replace blanks with zero"
-          TopLeft="117.499993580083,87.5333327246374" />
-        <NodeLayout
-          Size="153.6,41.6"
-          Id="Package\challenge 422 output 1\Conditional Split"
-          TopLeft="135.833325911728,244.399998300473" />
+          Size="231.2,41.6"
+          Id="Package\challenge 422 output 1\Avg Temp Greater or Equal to 25"
+          TopLeft="141.666658926342,269.533331459032" />
         <EdgeLayout
           Id="Package\challenge 422 output 1.Paths[Avg Temp Greater or Equal to 25]"
-          TopLeft="212.633325911728,285.999998300473">
+          TopLeft="257.266658926342,311.133331459032">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="16.2999995902181,32.9333328150378"
+              EndConnector="-27.5000001365939,61.5333326161572"
               Start="0,0"
-              End="16.2999995902181,25.4333328150378">
+              End="-27.5000001365939,54.0333326161572">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,12.4666664075189" />
+                    End="0,26.7666663080786" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,12.4666664075189"
-                    Point2="0,16.4666664075189"
-                    Point3="4,16.4666664075189" />
+                    Point1="0,26.7666663080786"
+                    Point2="0,30.7666663080786"
+                    Point3="-4,30.7666663080786" />
                   <mssgle:LineSegment
-                    End="12.2999995902181,16.4666664075189" />
+                    End="-23.5000001365939,30.7666663080786" />
                   <mssgle:CubicBezierSegment
-                    Point1="12.2999995902181,16.4666664075189"
-                    Point2="16.2999995902181,16.4666664075189"
-                    Point3="16.2999995902181,20.4666664075189" />
+                    Point1="-23.5000001365939,30.7666663080786"
+                    Point2="-27.5000001365939,30.7666663080786"
+                    Point3="-27.5000001365939,34.7666663080786" />
                   <mssgle:LineSegment
-                    End="16.2999995902181,25.4333328150378" />
+                    End="-27.5000001365939,54.0333326161572" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-65.752675986141,21.4666664075189,147.8053515625,11.6630859375"
+              BoundingBox="-87.652675849547,35.7666663080786,147.8053515625,11.6630859375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <NodeLayout
+          Size="192,41.6"
+          Id="Package\challenge 422 output 1\Avg Temp IS NOT NULL"
+          TopLeft="131.666659472717,106.599999258717" />
         <EdgeLayout
           Id="Package\challenge 422 output 1.Paths[OLE DB Source Output]"
-          TopLeft="212.649993102004,55.4666665702395">
+          TopLeft="209.333326048321,59.7999998734394">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,32.0666661543979"
+              EndConnector="18.3333334243965,46.7999993852775"
               Start="0,0"
-              End="0,24.5666661543979">
+              End="18.3333334243965,39.2999993852775">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,24.5666661543979" />
+                    End="0,19.3999996926388" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19.3999996926388"
+                    Point2="0,23.3999996926388"
+                    Point3="4,23.3999996926388" />
+                  <mssgle:LineSegment
+                    End="14.3333334243965,23.3999996926388" />
+                  <mssgle:CubicBezierSegment
+                    Point1="14.3333334243965,23.3999996926388"
+                    Point2="18.3333334243965,23.3999996926388"
+                    Point3="18.3333334243965,27.3999996926388" />
+                  <mssgle:LineSegment
+                    End="18.3333334243965,39.2999993852775" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1526,44 +1625,60 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <NodeLayout
+          Size="164,41.6"
+          Id="Package\challenge 422 output 1\Avg Temp per City"
+          TopLeft="141.666658926342,182.866665395035" />
         <EdgeLayout
-          Id="Package\challenge 422 output 1.Paths[Derived Column Output]"
-          TopLeft="211.149993238598,129.133332724637">
+          Id="Package\challenge 422 output 1.Paths[avg temp is NOT null]"
+          TopLeft="225.66665919953,148.199999258717">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,42.4666660820776"
+              EndConnector="0,34.6666661363177"
               Start="0,0"
-              End="0,34.9666660820776">
+              End="0,27.1666661363177">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,34.9666660820776" />
+                    End="0,27.1666661363177" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-8,9.4833330410388,16,16"
+              BoundingBox="-46.9591796875,7.75179009940886,93.918359375,11.6630859375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\challenge 422 output 1.Paths[Data Conversion Output]"
-          TopLeft="210.31665940442,213.199998806715">
+          Id="Package\challenge 422 output 1.Paths[Aggregate Output 1]"
+          TopLeft="223.666658926342,224.466665395035">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,31.1999994937579"
+              EndConnector="33.6000000000003,45.0666660639977"
               Start="0,0"
-              End="0,23.6999994937579">
+              End="33.6000000000003,37.5666660639977">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,23.6999994937579" />
+                    End="0,18.5333330319988" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,18.5333330319988"
+                    Point2="0,22.5333330319988"
+                    Point3="4,22.5333330319988" />
+                  <mssgle:LineSegment
+                    End="29.6000000000003,22.5333330319988" />
+                  <mssgle:CubicBezierSegment
+                    Point1="29.6000000000003,22.5333330319988"
+                    Point2="33.6000000000003,22.5333330319988"
+                    Point3="33.6000000000003,26.5333330319988" />
+                  <mssgle:LineSegment
+                    End="33.6000000000003,37.5666660639977" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
