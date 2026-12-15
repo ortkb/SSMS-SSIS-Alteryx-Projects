@@ -11,8 +11,8 @@
   DTS:LocaleID="2057"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="21"
-  DTS:VersionGUID="{29D8E915-E5E6-435C-8858-E8C5B6D68C0A}">
+  DTS:VersionBuild="20"
+  DTS:VersionGUID="{81700B29-76B2-43AD-88FA-0493B07F4ACD}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -867,10 +867,10 @@ from CHALLENGE_425_INPUT</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <AnnotationLayout
-          Text="Edit - push to main"
+          Text="Pulled From Last Working Commit"
           ParentId="Package"
           FontInfo="{assembly:Null}"
-          Size="129.6,40"
+          Size="209.6,60"
           Id="74d71f5e-f707-43e8-84d0-38214e9e1f72"
           TopLeft="488.333306651978,171.599998806715" />
       </GraphLayout>
