@@ -11,8 +11,8 @@
   DTS:LocaleID="2057"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="19"
-  DTS:VersionGUID="{5CD7D59C-CE48-4409-8A61-F8498E45E6F9}">
+  DTS:VersionBuild="20"
+  DTS:VersionGUID="{81700B29-76B2-43AD-88FA-0493B07F4ACD}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -831,7 +831,11 @@ from CHALLENGE_425_INPUT</property>
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="145.6,41.6"
+          Id="Package\Challenge 425"
+          TopLeft="300.833316896525,168.999998824795" />
         <NodeLayout
           Size="156,41.6"
           Id="Package\Load Input to DB"
@@ -840,10 +844,6 @@ from CHALLENGE_425_INPUT</property>
           Size="153.6,41.6"
           Id="Package\Truncate Output"
           TopLeft="297.499983745317,97.9333326523169" />
-        <NodeLayout
-          Size="145.6,41.6"
-          Id="Package\Challenge 425"
-          TopLeft="300.833316896525,168.999998824795" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="373.966650320921,139.533332652317">
@@ -866,60 +866,16 @@ from CHALLENGE_425_INPUT</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <AnnotationLayout
+          Text="Pulled From Last Working Commit"
+          ParentId="Package"
+          FontInfo="{assembly:Null}"
+          Size="209.6,60"
+          Id="74d71f5e-f707-43e8-84d0-38214e9e1f72"
+          TopLeft="488.333306651978,171.599998806715" />
       </GraphLayout>
     </LayoutInfo>
   </Package>
-  <TaskHost
-    design-time-name="Package\Load Input to DB">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="151.2,41.6"
-          Id="Package\Load Input to DB\Flat File Source"
-          TopLeft="221.666654555334,107.466665919357" />
-        <NodeLayout
-          Size="171.2,41.6"
-          Id="Package\Load Input to DB\OLE DB Destination"
-          TopLeft="218.333321404126,195.866665304634" />
-        <EdgeLayout
-          Id="Package\Load Input to DB.Paths[Flat File Source Output]"
-          TopLeft="300.59998797973,149.066665919357">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,46.7999993852774"
-              Start="0,0"
-              End="0,39.2999993852774">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,39.2999993852774" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load Input to DB\OLE DB Destination">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
   <TaskHost
     design-time-name="Package\Challenge 425">
     <LayoutInfo>
@@ -1006,6 +962,57 @@ from CHALLENGE_425_INPUT</property>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Challenge 425\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Load Input to DB">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="151.2,41.6"
+          Id="Package\Load Input to DB\Flat File Source"
+          TopLeft="221.666654555334,107.466665919357" />
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\Load Input to DB\OLE DB Destination"
+          TopLeft="218.333321404126,195.866665304634" />
+        <EdgeLayout
+          Id="Package\Load Input to DB.Paths[Flat File Source Output]"
+          TopLeft="300.59998797973,149.066665919357">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,46.7999993852774"
+              Start="0,0"
+              End="0,39.2999993852774">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.2999993852774" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Input to DB\OLE DB Destination">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
