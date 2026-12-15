@@ -11,8 +11,8 @@
   DTS:LocaleID="2057"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="79"
-  DTS:VersionGUID="{B65062CF-E7FC-456F-BE97-8BCA9EFFD0AB}">
+  DTS:VersionBuild="89"
+  DTS:VersionGUID="{FCDAFAF6-55B6-4E55-8730-CECAC5E4857D}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -98,6 +98,18 @@
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{A5239836-EB2F-4E8F-9F42-7CE51899EA98}"
+      DTS:ObjectName="Excel Connection Manager">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\KenUedaBurgess\Documents\SSIS Alteryx Challenges\Challenge 422\challenge 422 output.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
@@ -1342,6 +1354,345 @@
               </outputs>
             </component>
             <component
+              refId="Package\challenge 422 output 3\Excel Destination"
+              componentClassID="Microsoft.ExcelDestination"
+              contactInfo="Excel Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Excel Destination"
+              name="Excel Destination"
+              usesDispositions="true">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">Tabelle1$</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\challenge 422 output 3\Excel Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\challenge 422 output 3\Excel Destination.Inputs[Excel Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Excel Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\challenge 422 output 3\Excel Destination.Inputs[Excel Destination Input].Columns[AVERAGE_TEMPERATURE]"
+                      cachedDataType="r8"
+                      cachedName="AVERAGE_TEMPERATURE"
+                      cachedSortKeyPosition="1"
+                      externalMetadataColumnId="Package\challenge 422 output 3\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[AVERAGE_TEMPERATURE]"
+                      lineageId="Package\challenge 422 output 3\Max Temp.Outputs[Merge Join Output].Columns[AVERAGE_TEMPERATURE]" />
+                    <inputColumn
+                      refId="Package\challenge 422 output 3\Excel Destination.Inputs[Excel Destination Input].Columns[YEAR]"
+                      cachedDataType="i4"
+                      cachedName="YEAR"
+                      externalMetadataColumnId="Package\challenge 422 output 3\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[YEAR]"
+                      lineageId="Package\challenge 422 output 3\Max Temp.Outputs[Merge Join Output].Columns[YEAR]" />
+                    <inputColumn
+                      refId="Package\challenge 422 output 3\Excel Destination.Inputs[Excel Destination Input].Columns[LABEL]"
+                      cachedDataType="wstr"
+                      cachedLength="23"
+                      cachedName="LABEL"
+                      externalMetadataColumnId="Package\challenge 422 output 3\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[LABEL]"
+                      lineageId="Package\challenge 422 output 3\Get Labels to Indicate Min or Max Temperature.Outputs[Derived Column Output].Columns[LABEL]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\challenge 422 output 3\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[YEAR]"
+                      dataType="wstr"
+                      length="255"
+                      name="YEAR" />
+                    <externalMetadataColumn
+                      refId="Package\challenge 422 output 3\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[AVERAGE_TEMPERATURE]"
+                      dataType="wstr"
+                      length="255"
+                      name="AVERAGE_TEMPERATURE" />
+                    <externalMetadataColumn
+                      refId="Package\challenge 422 output 3\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[LABEL]"
+                      dataType="wstr"
+                      length="255"
+                      name="LABEL" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\challenge 422 output 3\Excel Destination.Outputs[Excel Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Excel Destination Error Output"
+                  synchronousInputId="Package\challenge 422 output 3\Excel Destination.Inputs[Excel Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\challenge 422 output 3\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\challenge 422 output 3\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\challenge 422 output 3\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\challenge 422 output 3\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\challenge 422 output 3\Get Labels to Indicate Min or Max Temperature"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Get Labels to Indicate Min or Max Temperature"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\challenge 422 output 3\Get Labels to Indicate Min or Max Temperature.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\challenge 422 output 3\Get Labels to Indicate Min or Max Temperature.Inputs[Derived Column Input].Columns[AVERAGE_TEMPERATURE]"
+                      cachedDataType="r8"
+                      cachedName="AVERAGE_TEMPERATURE"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\challenge 422 output 3\Max Temp.Outputs[Merge Join Output].Columns[AVERAGE_TEMPERATURE]" />
+                    <inputColumn
+                      refId="Package\challenge 422 output 3\Get Labels to Indicate Min or Max Temperature.Inputs[Derived Column Input].Columns[MAX_AVERAGE_TEMPERATURE]"
+                      cachedDataType="r8"
+                      cachedName="MAX_AVERAGE_TEMPERATURE"
+                      lineageId="Package\challenge 422 output 3\Max Temp.Outputs[Merge Join Output].Columns[MAX_AVERAGE_TEMPERATURE]" />
+                    <inputColumn
+                      refId="Package\challenge 422 output 3\Get Labels to Indicate Min or Max Temperature.Inputs[Derived Column Input].Columns[MIN_AVERAGE_TEMPERATURE]"
+                      cachedDataType="r8"
+                      cachedName="MIN_AVERAGE_TEMPERATURE"
+                      lineageId="Package\challenge 422 output 3\Max Temp.Outputs[Merge Join Output].Columns[MIN_AVERAGE_TEMPERATURE]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\challenge 422 output 3\Get Labels to Indicate Min or Max Temperature.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\challenge 422 output 3\Get Labels to Indicate Min or Max Temperature.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\challenge 422 output 3\Get Labels to Indicate Min or Max Temperature.Outputs[Derived Column Output].Columns[LABEL]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="23"
+                      lineageId="Package\challenge 422 output 3\Get Labels to Indicate Min or Max Temperature.Outputs[Derived Column Output].Columns[LABEL]"
+                      name="LABEL"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">#{Package\challenge 422 output 3\Max Temp.Outputs[Merge Join Output].Columns[AVERAGE_TEMPERATURE]} == [REPLACENULL](#{Package\challenge 422 output 3\Max Temp.Outputs[Merge Join Output].Columns[MAX_AVERAGE_TEMPERATURE]},-999) ? "MAX_AVERAGE_TEMPERATURE" : #{Package\challenge 422 output 3\Max Temp.Outputs[Merge Join Output].Columns[AVERAGE_TEMPERATURE]} == [REPLACENULL](#{Package\challenge 422 output 3\Max Temp.Outputs[Merge Join Output].Columns[MIN_AVERAGE_TEMPERATURE]},-999) ? "MIN_AVERAGE_TEMPERATURE" : "N/A"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">AVERAGE_TEMPERATURE == REPLACENULL(MAX_AVERAGE_TEMPERATURE,-999) ? "MAX_AVERAGE_TEMPERATURE" : AVERAGE_TEMPERATURE == REPLACENULL(MIN_AVERAGE_TEMPERATURE,-999) ? "MIN_AVERAGE_TEMPERATURE" : "N/A"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\challenge 422 output 3\Get Labels to Indicate Min or Max Temperature.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\challenge 422 output 3\Get Labels to Indicate Min or Max Temperature.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\challenge 422 output 3\Get Labels to Indicate Min or Max Temperature.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\challenge 422 output 3\Get Labels to Indicate Min or Max Temperature.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\challenge 422 output 3\Get Labels to Indicate Min or Max Temperature.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\challenge 422 output 3\Get Labels to Indicate Min or Max Temperature.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\challenge 422 output 3\Get Min and Max Avg Temp"
+              componentClassID="Microsoft.Aggregate"
+              contactInfo="Aggregate;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+              description="Aggregates data with functions such as Average, Sum, Count, Max, and Min. For example, group data to compute the sum of sales per product or the average visits per day."
+              name="Get Min and Max Avg Temp"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                  name="KeyScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                  name="Keys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the approximate number of distinct values in a column that the aggregation counts distinctly. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no CountDistinctScale value is used."
+                  name="CountDistinctScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the exact number of distinct values in a column that the aggregation counts distinctly. If a CountDistinctScale value is specified, the value in CountDistinctKeys takes precedence."
+                  name="CountDistinctKeys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage by which memory can be extended during the aggregation. Valid values are between 1 and 100."
+                  name="AutoExtendFactor">25</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\challenge 422 output 3\Get Min and Max Avg Temp.Inputs[Aggregate Input 1]"
+                  name="Aggregate Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\challenge 422 output 3\Get Min and Max Avg Temp.Inputs[Aggregate Input 1].Columns[AVERAGE_TEMPERATURE]"
+                      cachedDataType="r8"
+                      cachedName="AVERAGE_TEMPERATURE"
+                      lineageId="Package\challenge 422 output 3\OLE DB Source.Outputs[OLE DB Source Output].Columns[AVERAGE_TEMPERATURE]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\challenge 422 output 3\Get Min and Max Avg Temp.Outputs[Aggregate Output 1]"
+                  name="Aggregate Output 1">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                      name="KeyScale"
+                      typeConverter="KeyScaleType">0</property>
+                    <property
+                      dataType="System.Null"
+                      description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                      name="Keys" />
+                  </properties>
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\challenge 422 output 3\Get Min and Max Avg Temp.Outputs[Aggregate Output 1].Columns[MIN_AVERAGE_TEMPERATURE]"
+                      dataType="r8"
+                      lineageId="Package\challenge 422 output 3\Get Min and Max Avg Temp.Outputs[Aggregate Output 1].Columns[MIN_AVERAGE_TEMPERATURE]"
+                      name="MIN_AVERAGE_TEMPERATURE">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\challenge 422 output 3\OLE DB Source.Outputs[OLE DB Source Output].Columns[AVERAGE_TEMPERATURE]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">6</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\challenge 422 output 3\Get Min and Max Avg Temp.Outputs[Aggregate Output 1].Columns[MAX_AVERAGE_TEMPERATURE]"
+                      dataType="r8"
+                      lineageId="Package\challenge 422 output 3\Get Min and Max Avg Temp.Outputs[Aggregate Output 1].Columns[MAX_AVERAGE_TEMPERATURE]"
+                      name="MAX_AVERAGE_TEMPERATURE">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\challenge 422 output 3\OLE DB Source.Outputs[OLE DB Source Output].Columns[AVERAGE_TEMPERATURE]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">7</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
               refId="Package\challenge 422 output 3\Max Temp"
               componentClassID="Microsoft.MergeJoin"
               contactInfo="Merge Join;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
@@ -1472,124 +1823,6 @@
               </outputs>
             </component>
             <component
-              refId="Package\challenge 422 output 3\Min and Max Avg Temp"
-              componentClassID="Microsoft.Aggregate"
-              contactInfo="Aggregate;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
-              description="Aggregates data with functions such as Average, Sum, Count, Max, and Min. For example, group data to compute the sum of sales per product or the average visits per day."
-              name="Min and Max Avg Temp"
-              version="3">
-              <properties>
-                <property
-                  dataType="System.Int32"
-                  description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
-                  name="KeyScale"
-                  typeConverter="KeyScaleType">0</property>
-                <property
-                  dataType="System.Null"
-                  description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
-                  name="Keys" />
-                <property
-                  dataType="System.Int32"
-                  description="Specifies the approximate number of distinct values in a column that the aggregation counts distinctly. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no CountDistinctScale value is used."
-                  name="CountDistinctScale"
-                  typeConverter="KeyScaleType">0</property>
-                <property
-                  dataType="System.Null"
-                  description="Specifies the exact number of distinct values in a column that the aggregation counts distinctly. If a CountDistinctScale value is specified, the value in CountDistinctKeys takes precedence."
-                  name="CountDistinctKeys" />
-                <property
-                  dataType="System.Int32"
-                  description="Specifies the percentage by which memory can be extended during the aggregation. Valid values are between 1 and 100."
-                  name="AutoExtendFactor">25</property>
-              </properties>
-              <inputs>
-                <input
-                  refId="Package\challenge 422 output 3\Min and Max Avg Temp.Inputs[Aggregate Input 1]"
-                  name="Aggregate Input 1">
-                  <inputColumns>
-                    <inputColumn
-                      refId="Package\challenge 422 output 3\Min and Max Avg Temp.Inputs[Aggregate Input 1].Columns[AVERAGE_TEMPERATURE]"
-                      cachedDataType="r8"
-                      cachedName="AVERAGE_TEMPERATURE"
-                      lineageId="Package\challenge 422 output 3\OLE DB Source.Outputs[OLE DB Source Output].Columns[AVERAGE_TEMPERATURE]" />
-                  </inputColumns>
-                  <externalMetadataColumns />
-                </input>
-              </inputs>
-              <outputs>
-                <output
-                  refId="Package\challenge 422 output 3\Min and Max Avg Temp.Outputs[Aggregate Output 1]"
-                  name="Aggregate Output 1">
-                  <properties>
-                    <property
-                      dataType="System.Int32"
-                      description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
-                      name="KeyScale"
-                      typeConverter="KeyScaleType">0</property>
-                    <property
-                      dataType="System.Null"
-                      description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
-                      name="Keys" />
-                  </properties>
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\challenge 422 output 3\Min and Max Avg Temp.Outputs[Aggregate Output 1].Columns[MIN_AVERAGE_TEMPERATURE]"
-                      dataType="r8"
-                      lineageId="Package\challenge 422 output 3\Min and Max Avg Temp.Outputs[Aggregate Output 1].Columns[MIN_AVERAGE_TEMPERATURE]"
-                      name="MIN_AVERAGE_TEMPERATURE">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Specifies the ID of the input column used in the aggregation."
-                          name="AggregationColumnId">#{Package\challenge 422 output 3\OLE DB Source.Outputs[OLE DB Source Output].Columns[AVERAGE_TEMPERATURE]}</property>
-                        <property
-                          dataType="System.Int32"
-                          description="Specifies the type of aggregation."
-                          name="AggregationType"
-                          typeConverter="AggregationType">6</property>
-                        <property
-                          dataType="System.Int32"
-                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
-                          name="IsBig">1</property>
-                        <property
-                          dataType="System.Int32"
-                          description="Specifies the string comparison options."
-                          name="AggregationComparisonFlags">0</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\challenge 422 output 3\Min and Max Avg Temp.Outputs[Aggregate Output 1].Columns[MAX_AVERAGE_TEMPERATURE]"
-                      dataType="r8"
-                      lineageId="Package\challenge 422 output 3\Min and Max Avg Temp.Outputs[Aggregate Output 1].Columns[MAX_AVERAGE_TEMPERATURE]"
-                      name="MAX_AVERAGE_TEMPERATURE">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Specifies the ID of the input column used in the aggregation."
-                          name="AggregationColumnId">#{Package\challenge 422 output 3\OLE DB Source.Outputs[OLE DB Source Output].Columns[AVERAGE_TEMPERATURE]}</property>
-                        <property
-                          dataType="System.Int32"
-                          description="Specifies the type of aggregation."
-                          name="AggregationType"
-                          typeConverter="AggregationType">7</property>
-                        <property
-                          dataType="System.Int32"
-                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
-                          name="IsBig">1</property>
-                        <property
-                          dataType="System.Int32"
-                          description="Specifies the string comparison options."
-                          name="AggregationComparisonFlags">0</property>
-                      </properties>
-                    </outputColumn>
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
-            <component
               refId="Package\challenge 422 output 3\Min Temp"
               componentClassID="Microsoft.MergeJoin"
               contactInfo="Merge Join;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
@@ -1626,12 +1859,12 @@
                       cachedDataType="r8"
                       cachedName="AVERAGE_TEMPERATURE"
                       cachedSortKeyPosition="1"
-                      lineageId="Package\challenge 422 output 3\Sort.Outputs[Sort Output].Columns[AVERAGE_TEMPERATURE]" />
+                      lineageId="Package\challenge 422 output 3\Sort Average Temperature.Outputs[Sort Output].Columns[AVERAGE_TEMPERATURE]" />
                     <inputColumn
                       refId="Package\challenge 422 output 3\Min Temp.Inputs[Merge Join Left Input].Columns[YEAR]"
                       cachedDataType="i4"
                       cachedName="YEAR"
-                      lineageId="Package\challenge 422 output 3\Sort.Outputs[Sort Output].Columns[YEAR]" />
+                      lineageId="Package\challenge 422 output 3\Sort Average Temperature.Outputs[Sort Output].Columns[YEAR]" />
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
@@ -1910,63 +2143,11 @@ order by
               </outputs>
             </component>
             <component
-              refId="Package\challenge 422 output 3\Pivot"
-              componentClassID="Microsoft.Pivot"
-              contactInfo="Pivot;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
-              description="Compacts an input data flow by pivoting it on a column value, making it less normalized. The input data should be sorted by the pivot column because a pivot happens each time data in the pivot column changes. Note: duplicate rows will cause this transformation to fail."
-              name="Pivot"
-              usesDispositions="true"
-              version="1">
-              <properties>
-                <property
-                  dataType="System.Boolean"
-                  description="Causes the Pivot Transform to ignore rows containing unrecognized values in the Pivot Key column and to report the complete list of unmatched values at the end of DataFlow execution. Useful for collecting a list of values from input rows that can be used to automatically generate output columns."
-                  name="PassThroughUnmatchedPivotKeys">false</property>
-              </properties>
-              <inputs>
-                <input
-                  refId="Package\challenge 422 output 3\Pivot.Inputs[Pivot Default Input]"
-                  hasSideEffects="true"
-                  name="Pivot Default Input">
-                  <externalMetadataColumns />
-                </input>
-              </inputs>
-              <outputs>
-                <output
-                  refId="Package\challenge 422 output 3\Pivot.Outputs[Pivot Default Output]"
-                  name="Pivot Default Output">
-                  <externalMetadataColumns />
-                </output>
-                <output
-                  refId="Package\challenge 422 output 3\Pivot.Outputs[Pivot Error Output]"
-                  exclusionGroup="1"
-                  isErrorOut="true"
-                  name="Pivot Error Output"
-                  synchronousInputId="Package\challenge 422 output 3\Pivot.Inputs[Pivot Default Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\challenge 422 output 3\Pivot.Outputs[Pivot Error Output].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\challenge 422 output 3\Pivot.Outputs[Pivot Error Output].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
-                    <outputColumn
-                      refId="Package\challenge 422 output 3\Pivot.Outputs[Pivot Error Output].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\challenge 422 output 3\Pivot.Outputs[Pivot Error Output].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
-            <component
-              refId="Package\challenge 422 output 3\Sort"
+              refId="Package\challenge 422 output 3\Sort Average Temperature"
               componentClassID="Microsoft.Sort"
               contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
               description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by 'customer id' before it is written to a flat file and delivered to another department. Note: We do not recommend this transformation for large data flows."
-              name="Sort"
+              name="Sort Average Temperature"
               version="1">
               <properties>
                 <property
@@ -1981,11 +2162,11 @@ order by
               </properties>
               <inputs>
                 <input
-                  refId="Package\challenge 422 output 3\Sort.Inputs[Sort Input]"
+                  refId="Package\challenge 422 output 3\Sort Average Temperature.Inputs[Sort Input]"
                   name="Sort Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\challenge 422 output 3\Sort.Inputs[Sort Input].Columns[AVERAGE_TEMPERATURE]"
+                      refId="Package\challenge 422 output 3\Sort Average Temperature.Inputs[Sort Input].Columns[AVERAGE_TEMPERATURE]"
                       cachedDataType="r8"
                       cachedName="AVERAGE_TEMPERATURE"
                       lineageId="Package\challenge 422 output 3\OLE DB Source.Outputs[OLE DB Source Output].Columns[AVERAGE_TEMPERATURE]">
@@ -2001,7 +2182,7 @@ order by
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\challenge 422 output 3\Sort.Inputs[Sort Input].Columns[YEAR]"
+                      refId="Package\challenge 422 output 3\Sort Average Temperature.Inputs[Sort Input].Columns[YEAR]"
                       cachedDataType="i4"
                       cachedName="YEAR"
                       lineageId="Package\challenge 422 output 3\OLE DB Source.Outputs[OLE DB Source Output].Columns[YEAR]">
@@ -2022,14 +2203,14 @@ order by
               </inputs>
               <outputs>
                 <output
-                  refId="Package\challenge 422 output 3\Sort.Outputs[Sort Output]"
+                  refId="Package\challenge 422 output 3\Sort Average Temperature.Outputs[Sort Output]"
                   isSorted="true"
                   name="Sort Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\challenge 422 output 3\Sort.Outputs[Sort Output].Columns[AVERAGE_TEMPERATURE]"
+                      refId="Package\challenge 422 output 3\Sort Average Temperature.Outputs[Sort Output].Columns[AVERAGE_TEMPERATURE]"
                       dataType="r8"
-                      lineageId="Package\challenge 422 output 3\Sort.Outputs[Sort Output].Columns[AVERAGE_TEMPERATURE]"
+                      lineageId="Package\challenge 422 output 3\Sort Average Temperature.Outputs[Sort Output].Columns[AVERAGE_TEMPERATURE]"
                       name="AVERAGE_TEMPERATURE"
                       sortKeyPosition="1">
                       <properties>
@@ -2041,9 +2222,9 @@ order by
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\challenge 422 output 3\Sort.Outputs[Sort Output].Columns[YEAR]"
+                      refId="Package\challenge 422 output 3\Sort Average Temperature.Outputs[Sort Output].Columns[YEAR]"
                       dataType="i4"
-                      lineageId="Package\challenge 422 output 3\Sort.Outputs[Sort Output].Columns[YEAR]"
+                      lineageId="Package\challenge 422 output 3\Sort Average Temperature.Outputs[Sort Output].Columns[YEAR]"
                       name="YEAR">
                       <properties>
                         <property
@@ -2183,7 +2364,7 @@ order by
                       refId="Package\challenge 422 output 3\Sort Min.Inputs[Sort Input].Columns[MIN_AVERAGE_TEMPERATURE]"
                       cachedDataType="r8"
                       cachedName="MIN_AVERAGE_TEMPERATURE"
-                      lineageId="Package\challenge 422 output 3\Min and Max Avg Temp.Outputs[Aggregate Output 1].Columns[MIN_AVERAGE_TEMPERATURE]">
+                      lineageId="Package\challenge 422 output 3\Get Min and Max Avg Temp.Outputs[Aggregate Output 1].Columns[MIN_AVERAGE_TEMPERATURE]">
                       <properties>
                         <property
                           dataType="System.Int32"
@@ -2199,7 +2380,7 @@ order by
                       refId="Package\challenge 422 output 3\Sort Min.Inputs[Sort Input].Columns[MAX_AVERAGE_TEMPERATURE]"
                       cachedDataType="r8"
                       cachedName="MAX_AVERAGE_TEMPERATURE"
-                      lineageId="Package\challenge 422 output 3\Min and Max Avg Temp.Outputs[Aggregate Output 1].Columns[MAX_AVERAGE_TEMPERATURE]">
+                      lineageId="Package\challenge 422 output 3\Get Min and Max Avg Temp.Outputs[Aggregate Output 1].Columns[MAX_AVERAGE_TEMPERATURE]">
                       <properties>
                         <property
                           dataType="System.Int32"
@@ -2232,7 +2413,7 @@ order by
                           containsID="true"
                           dataType="System.Int32"
                           description="Specifies the lineage identifier of the input column that is associated with this output column."
-                          name="SortColumnId">#{Package\challenge 422 output 3\Min and Max Avg Temp.Outputs[Aggregate Output 1].Columns[MIN_AVERAGE_TEMPERATURE]}</property>
+                          name="SortColumnId">#{Package\challenge 422 output 3\Get Min and Max Avg Temp.Outputs[Aggregate Output 1].Columns[MIN_AVERAGE_TEMPERATURE]}</property>
                       </properties>
                     </outputColumn>
                     <outputColumn
@@ -2245,7 +2426,7 @@ order by
                           containsID="true"
                           dataType="System.Int32"
                           description="Specifies the lineage identifier of the input column that is associated with this output column."
-                          name="SortColumnId">#{Package\challenge 422 output 3\Min and Max Avg Temp.Outputs[Aggregate Output 1].Columns[MAX_AVERAGE_TEMPERATURE]}</property>
+                          name="SortColumnId">#{Package\challenge 422 output 3\Get Min and Max Avg Temp.Outputs[Aggregate Output 1].Columns[MAX_AVERAGE_TEMPERATURE]}</property>
                       </properties>
                     </outputColumn>
                   </outputColumns>
@@ -2259,10 +2440,15 @@ order by
               refId="Package\challenge 422 output 3.Paths[Aggregate Output 1]"
               endId="Package\challenge 422 output 3\Sort Min.Inputs[Sort Input]"
               name="Aggregate Output 1"
-              startId="Package\challenge 422 output 3\Min and Max Avg Temp.Outputs[Aggregate Output 1]" />
+              startId="Package\challenge 422 output 3\Get Min and Max Avg Temp.Outputs[Aggregate Output 1]" />
+            <path
+              refId="Package\challenge 422 output 3.Paths[Derived Column Output]"
+              endId="Package\challenge 422 output 3\Excel Destination.Inputs[Excel Destination Input]"
+              name="Derived Column Output"
+              startId="Package\challenge 422 output 3\Get Labels to Indicate Min or Max Temperature.Outputs[Derived Column Output]" />
             <path
               refId="Package\challenge 422 output 3.Paths[Is Either Min or Max]"
-              endId="Package\challenge 422 output 3\Pivot.Inputs[Pivot Default Input]"
+              endId="Package\challenge 422 output 3\Get Labels to Indicate Min or Max Temperature.Inputs[Derived Column Input]"
               name="Is Either Min or Max"
               startId="Package\challenge 422 output 3\Conditional Split.Outputs[Is Either Min or Max]" />
             <path
@@ -2282,7 +2468,7 @@ order by
               startId="Package\challenge 422 output 3\Multicast 1.Outputs[Multicast Output 1]" />
             <path
               refId="Package\challenge 422 output 3.Paths[Multicast Output 2]"
-              endId="Package\challenge 422 output 3\Min and Max Avg Temp.Inputs[Aggregate Input 1]"
+              endId="Package\challenge 422 output 3\Get Min and Max Avg Temp.Inputs[Aggregate Input 1]"
               name="Multicast Output 2"
               startId="Package\challenge 422 output 3\Multicast.Outputs[Multicast Output 2]" />
             <path
@@ -2292,7 +2478,7 @@ order by
               startId="Package\challenge 422 output 3\Multicast 1.Outputs[Multicast Output 3]" />
             <path
               refId="Package\challenge 422 output 3.Paths[Multicast Output 5]"
-              endId="Package\challenge 422 output 3\Sort.Inputs[Sort Input]"
+              endId="Package\challenge 422 output 3\Sort Average Temperature.Inputs[Sort Input]"
               name="Multicast Output 5"
               startId="Package\challenge 422 output 3\Multicast.Outputs[Multicast Output 5]" />
             <path
@@ -2304,7 +2490,7 @@ order by
               refId="Package\challenge 422 output 3.Paths[Sort Output]"
               endId="Package\challenge 422 output 3\Min Temp.Inputs[Merge Join Left Input]"
               name="Sort Output"
-              startId="Package\challenge 422 output 3\Sort.Outputs[Sort Output]" />
+              startId="Package\challenge 422 output 3\Sort Average Temperature.Outputs[Sort Output]" />
             <path
               refId="Package\challenge 422 output 3.Paths[Sort Output1]"
               endId="Package\challenge 422 output 3\Multicast 1.Inputs[Multicast Input 1]"
@@ -3708,43 +3894,103 @@ order by
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="188,41.6"
-          Id="Package\challenge 422 output 3\Min and Max Avg Temp"
-          TopLeft="542.272724532569,302.640255324401" />
-        <NodeLayout
-          Size="97.6,41.6"
-          Id="Package\challenge 422 output 3\Sort"
-          TopLeft="388.63634240221,412.848481977588" />
-        <NodeLayout
-          Size="116.8,41.6"
-          Id="Package\challenge 422 output 3\Sort Min"
-          TopLeft="577.727241161648,399.690906311508" />
-        <NodeLayout
-          Size="152,41.6"
-          Id="Package\challenge 422 output 3\OLE DB Source"
-          TopLeft="160.999997600913,90.9999986439943" />
+          Size="127.2,41.6"
+          Id="Package\challenge 422 output 3\Max Temp"
+          TopLeft="367.261884695599,646.409519314473" />
         <NodeLayout
           Size="124.8,41.6"
           Id="Package\challenge 422 output 3\Min Temp"
           TopLeft="372.651494790735,519.763632749265" />
         <NodeLayout
+          Size="152,41.6"
+          Id="Package\challenge 422 output 3\OLE DB Source"
+          TopLeft="365.999986400207,157.733331513272" />
+        <NodeLayout
+          Size="128,41.6"
+          Id="Package\challenge 422 output 3\Multicast 1"
+          TopLeft="583.342458970064,523.476186836002" />
+        <NodeLayout
+          Size="201.6,41.6"
+          Id="Package\challenge 422 output 3\Sort Average Temperature"
+          TopLeft="331.969678831673,407.648482013748" />
+        <NodeLayout
+          Size="120,41.6"
+          Id="Package\challenge 422 output 3\Sort Max"
+          TopLeft="591.025608733426,639.120876037332" />
+        <NodeLayout
           Size="119.2,41.6"
           Id="Package\challenge 422 output 3\Multicast"
-          TopLeft="172.666664093733,201.984845500086" />
+          TopLeft="377.666652893027,268.718178369364" />
+        <NodeLayout
+          Size="153.6,41.6"
+          Id="Package\challenge 422 output 3\Conditional Split"
+          TopLeft="353.095218802966,747.80951860935" />
+        <NodeLayout
+          Size="207.2,41.6"
+          Id="Package\challenge 422 output 3\Get Min and Max Avg Temp"
+          TopLeft="547.272724259381,265.373588916882" />
+        <NodeLayout
+          Size="116.8,41.6"
+          Id="Package\challenge 422 output 3\Sort Min"
+          TopLeft="593.203430792257,404.643287229451" />
         <EdgeLayout
-          Id="Package\challenge 422 output 3.Paths[Sort Output]"
-          TopLeft="436.243918596472,454.448481977588">
+          Id="Package\challenge 422 output 3.Paths[Sort Output2]"
+          TopLeft="591.025608733426,663.565197675903">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,65.3151507716769"
+              EndConnector="-96.5637240378263,0"
               Start="0,0"
-              End="0,57.8151507716769">
+              End="-89.0637240378263,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,57.8151507716769" />
+                    End="-89.0637240378263,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\challenge 422 output 3.Paths[Sort Output1]"
+          TopLeft="649.472944881161,446.243287229451">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,77.2328996065517"
+              Start="0,0"
+              End="0,69.7328996065517">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,69.7328996065517" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\challenge 422 output 3.Paths[Sort Output]"
+          TopLeft="433.910586811204,449.248482013748">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,70.5151507355168"
+              Start="0,0"
+              End="0,63.0151507355168">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,63.0151507355168" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3755,7 +4001,7 @@ order by
         </EdgeLayout>
         <EdgeLayout
           Id="Package\challenge 422 output 3.Paths[OLE DB Source Output]"
-          TopLeft="234.633330847323,132.599998643994">
+          TopLeft="439.633319646617,199.333331513272">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -3777,30 +4023,40 @@ order by
         </EdgeLayout>
         <EdgeLayout
           Id="Package\challenge 422 output 3.Paths[Multicast Output 5]"
-          TopLeft="243.386664093733,243.584845500086">
+          TopLeft="435.01816586235,310.318178369364">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="194.049678308477,169.263636477502"
+              EndConnector="0,97.3303036443841"
               Start="0,0"
-              End="194.049678308477,161.763636477502">
+              End="0,89.8303036443841">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,71.9243254665924" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,71.9243254665924"
-                    Point2="0,75.9243254665924"
-                    Point3="4,75.9243254665924" />
+                    End="0,89.8303036443841" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\challenge 422 output 3.Paths[Multicast Output 3]"
+          TopLeft="649.184033851745,565.076186836002">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,74.0446892013299"
+              Start="0,0"
+              End="0,66.5446892013299">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
                   <mssgle:LineSegment
-                    End="190.049678308477,75.9243254665924" />
-                  <mssgle:CubicBezierSegment
-                    Point1="190.049678308477,75.9243254665924"
-                    Point2="194.049678308477,75.9243254665924"
-                    Point3="194.049678308477,79.9243254665924" />
-                  <mssgle:LineSegment
-                    End="194.049678308477,161.763636477502" />
+                    End="0,66.5446892013299" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3811,104 +4067,18 @@ order by
         </EdgeLayout>
         <EdgeLayout
           Id="Package\challenge 422 output 3.Paths[Multicast Output 2]"
-          TopLeft="250.799997427066,243.584845500086">
+          TopLeft="496.866652893027,287.845883643123">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="385.472727105503,59.0554098243151"
+              EndConnector="50.4060713663537,0"
               Start="0,0"
-              End="385.472727105503,51.5554098243151">
+              End="42.9060713663537,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,20.0914784448862" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,20.0914784448862"
-                    Point2="0,24.0914784448862"
-                    Point3="4,24.0914784448862" />
-                  <mssgle:LineSegment
-                    End="381.472727105503,24.0914784448862" />
-                  <mssgle:CubicBezierSegment
-                    Point1="381.472727105503,24.0914784448862"
-                    Point2="385.472727105503,24.0914784448862"
-                    Point3="385.472727105503,28.0914784448862" />
-                  <mssgle:LineSegment
-                    End="385.472727105503,51.5554098243151" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="127.2,41.6"
-          Id="Package\challenge 422 output 3\Max Temp"
-          TopLeft="395.833311705954,643.933328855502" />
-        <EdgeLayout
-          Id="Package\challenge 422 output 3.Paths[Merge Join Output]"
-          TopLeft="437.309069915011,561.363632749265">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,82.5696961062366"
-              Start="0,0"
-              End="0,75.0696961062366">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,75.0696961062366" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\challenge 422 output 3.Paths[Aggregate Output 1]"
-          TopLeft="636.199982847108,344.240255324401">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,55.4506509871073"
-              Start="0,0"
-              End="0,47.9506509871073">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,47.9506509871073" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="128,41.6"
-          Id="Package\challenge 422 output 3\Multicast 1"
-          TopLeft="564.294840963161,520.999996377031" />
-        <EdgeLayout
-          Id="Package\challenge 422 output 3.Paths[Sort Output1]"
-          TopLeft="632.211041062404,441.290906311508">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,79.7090900655226"
-              Start="0,0"
-              End="0,72.2090900655226">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,72.2090900655226" />
+                    End="42.9060713663537,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3919,18 +4089,18 @@ order by
         </EdgeLayout>
         <EdgeLayout
           Id="Package\challenge 422 output 3.Paths[Multicast Output 1]"
-          TopLeft="564.294840963161,541.181814563148">
+          TopLeft="583.342458970064,542.419909792634">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-66.843346172426,0"
+              EndConnector="-85.8909641793293,0"
               Start="0,0"
-              End="-59.343346172426,0">
+              End="-78.3909641793293,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="-59.343346172426,0" />
+                    End="-78.3909641793293,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3939,62 +4109,20 @@ order by
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="153.6,41.6"
-          Id="Package\challenge 422 output 3\Conditional Split"
-          TopLeft="423.333310203421,729.733328258859" />
         <EdgeLayout
           Id="Package\challenge 422 output 3.Paths[Merge Join Output1]"
-          TopLeft="459.433311705954,685.533328855502">
+          TopLeft="430.378551749283,688.009519314473">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="40.6999984974663,44.1999994033574"
+              EndConnector="0,59.7999992948766"
               Start="0,0"
-              End="40.6999984974663,36.6999994033574">
+              End="0,52.2999992948766">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,18.0999997016787" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,18.0999997016787"
-                    Point2="0,22.0999997016787"
-                    Point3="4,22.0999997016787" />
-                  <mssgle:LineSegment
-                    End="36.6999984974663,22.0999997016787" />
-                  <mssgle:CubicBezierSegment
-                    Point1="36.6999984974663,22.0999997016787"
-                    Point2="40.6999984974663,22.0999997016787"
-                    Point3="40.6999984974663,26.0999997016787" />
-                  <mssgle:LineSegment
-                    End="40.6999984974663,36.6999994033574" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="120,41.6"
-          Id="Package\challenge 422 output 3\Sort Max"
-          TopLeft="574.358942977385,605.692304841219" />
-        <EdgeLayout
-          Id="Package\challenge 422 output 3.Paths[Multicast Output 3]"
-          TopLeft="631.326891970273,562.599996377031">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,43.0923084641879"
-              Start="0,0"
-              End="0,35.5923084641879">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,35.5923084641879" />
+                    End="0,52.2999992948766" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4004,31 +4132,41 @@ order by
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\challenge 422 output 3.Paths[Sort Output2]"
-          TopLeft="574.358942977385,626.492304841219">
+          Id="Package\challenge 422 output 3.Paths[Merge Join Output]"
+          TopLeft="432.956689743167,561.363632749265">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-51.3256312714306,38.2410240142826"
+              EndConnector="0,85.0458865652084"
               Start="0,0"
-              End="-43.8256312714306,38.2410240142826">
+              End="0,77.5458865652084">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="-21.6628156357153,0" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-21.6628156357153,0"
-                    Point2="-25.6628156357153,0"
-                    Point3="-25.6628156357153,4" />
+                    End="0,77.5458865652084" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\challenge 422 output 3.Paths[Aggregate Output 1]"
+          TopLeft="651.238077525819,306.973588916882">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,97.6696983125686"
+              Start="0,0"
+              End="0,90.1696983125686">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
                   <mssgle:LineSegment
-                    End="-25.6628156357153,34.2410240142826" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-25.6628156357153,34.2410240142826"
-                    Point2="-25.6628156357153,38.2410240142826"
-                    Point3="-29.6628156357153,38.2410240142826" />
-                  <mssgle:LineSegment
-                    End="-43.8256312714306,38.2410240142826" />
+                    End="0,90.1696983125686" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4038,30 +4176,58 @@ order by
           </EdgeLayout.Labels>
         </EdgeLayout>
         <NodeLayout
-          Size="101.6,41.6"
-          Id="Package\challenge 422 output 3\Pivot"
-          TopLeft="449.999975413085,848.814808955531" />
+          Size="159.2,41.6"
+          Id="Package\challenge 422 output 3\Excel Destination"
+          TopLeft="350.833314164646,944.133330500788" />
+        <NodeLayout
+          Size="296,41.6"
+          Id="Package\challenge 422 output 3\Get Labels to Indicate Min or Max Temperature"
+          TopLeft="278.333318125871,837.39999755919" />
         <EdgeLayout
           Id="Package\challenge 422 output 3.Paths[Is Either Min or Max]"
-          TopLeft="500.466642808253,771.333328258859">
+          TopLeft="428.114268464418,789.40951860935">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,77.4814806966721"
+              EndConnector="0,47.9904789498399"
               Start="0,0"
-              End="0,69.9814806966721">
+              End="0,40.4904789498399">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,69.9814806966721" />
+                    End="0,40.4904789498399" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-45.20412109375,30.116228629586,90.4082421875,9.7490234375"
+              BoundingBox="-45.20412109375,15.37072775617,90.4082421875,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\challenge 422 output 3.Paths[Derived Column Output]"
+          TopLeft="428.383316145258,878.99999755919">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,65.1333329415985"
+              Start="0,0"
+              End="0,57.6333329415985">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,57.6333329415985" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-8,20.8166664707992,16,16"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -4259,6 +4425,19 @@ order by
   </TaskHost>
   <PipelineComponentMetadata
     design-time-name="Package\Push inputs to database, convert data type\Output to Server">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\challenge 422 output 3\Excel Destination">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
