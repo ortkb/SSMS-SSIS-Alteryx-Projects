@@ -11,8 +11,8 @@
   DTS:LocaleID="2057"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="26"
-  DTS:VersionGUID="{78B896E4-7E3C-4056-B031-79A9EEE9AA25}">
+  DTS:VersionBuild="30"
+  DTS:VersionGUID="{9A7C9401-F07C-4000-9231-48FE9639C112}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -254,9 +254,9 @@
                       lineageId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[PLAYER_NAME]" />
                     <inputColumn
                       refId="Package\Challenge 390\Aggregate.Inputs[Aggregate Input 1].Columns[RUNS_INT]"
-                      cachedDataType="i8"
+                      cachedDataType="ui8"
                       cachedName="RUNS_INT"
-                      lineageId="Package\Challenge 390\Derived Column.Outputs[Derived Column Output].Columns[RUNS_INT]" />
+                      lineageId="Package\Challenge 390\Data Conversion.Outputs[Data Conversion Output].Columns[RUNS_INT]" />
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
@@ -306,7 +306,7 @@
                     </outputColumn>
                     <outputColumn
                       refId="Package\Challenge 390\Aggregate.Outputs[Aggregate Output 1].Columns[RUNS_INT]"
-                      dataType="i8"
+                      dataType="ui8"
                       lineageId="Package\Challenge 390\Aggregate.Outputs[Aggregate Output 1].Columns[RUNS_INT]"
                       name="RUNS_INT">
                       <properties>
@@ -314,7 +314,7 @@
                           containsID="true"
                           dataType="System.Int32"
                           description="Specifies the ID of the input column used in the aggregation."
-                          name="AggregationColumnId">#{Package\Challenge 390\Derived Column.Outputs[Derived Column Output].Columns[RUNS_INT]}</property>
+                          name="AggregationColumnId">#{Package\Challenge 390\Data Conversion.Outputs[Data Conversion Output].Columns[RUNS_INT]}</property>
                         <property
                           dataType="System.Int32"
                           description="Specifies the type of aggregation."
@@ -426,20 +426,19 @@
               </outputs>
             </component>
             <component
-              refId="Package\Challenge 390\Derived Column"
-              componentClassID="Microsoft.DerivedColumn"
-              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
-              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
-              name="Derived Column"
+              refId="Package\Challenge 390\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\Challenge 390\Derived Column.Inputs[Derived Column Input]"
-                  description="Input to the Derived Column Transformation"
-                  name="Derived Column Input">
+                  refId="Package\Challenge 390\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Challenge 390\Derived Column.Inputs[Derived Column Input].Columns[RUNS]"
+                      refId="Package\Challenge 390\Data Conversion.Inputs[Data Conversion Input].Columns[RUNS]"
                       cachedDataType="wstr"
                       cachedLength="50"
                       cachedName="RUNS"
@@ -450,55 +449,51 @@
               </inputs>
               <outputs>
                 <output
-                  refId="Package\Challenge 390\Derived Column.Outputs[Derived Column Output]"
-                  description="Default Output of the Derived Column Transformation"
+                  refId="Package\Challenge 390\Data Conversion.Outputs[Data Conversion Output]"
                   exclusionGroup="1"
-                  name="Derived Column Output"
-                  synchronousInputId="Package\Challenge 390\Derived Column.Inputs[Derived Column Input]">
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Challenge 390\Data Conversion.Inputs[Data Conversion Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Challenge 390\Derived Column.Outputs[Derived Column Output].Columns[RUNS_INT]"
-                      dataType="i8"
-                      errorOrTruncationOperation="Computation"
+                      refId="Package\Challenge 390\Data Conversion.Outputs[Data Conversion Output].Columns[RUNS_INT]"
+                      dataType="ui8"
+                      errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      lineageId="Package\Challenge 390\Derived Column.Outputs[Derived Column Output].Columns[RUNS_INT]"
+                      lineageId="Package\Challenge 390\Data Conversion.Outputs[Data Conversion Output].Columns[RUNS_INT]"
                       name="RUNS_INT"
                       truncationRowDisposition="FailComponent">
                       <properties>
                         <property
                           containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Expression"
-                          name="Expression">[REPLACE](#{Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[RUNS]},"*","") == "DNB" || [REPLACE](#{Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[RUNS]},"*","") == "TDNB" ? NULL(DT_I8) : (DT_I8)[REPLACE](#{Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[RUNS]},"*","")</property>
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[RUNS]}</property>
                         <property
-                          containsID="true"
-                          dataType="System.String"
-                          description="Derived Column Friendly Expression"
-                          expressionType="Notify"
-                          name="FriendlyExpression">REPLACE(RUNS,"*","") == "DNB" || REPLACE(RUNS,"*","") == "TDNB" ? NULL(DT_I8) : (DT_I8)REPLACE(RUNS,"*","")</property>
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
                       </properties>
                     </outputColumn>
                   </outputColumns>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\Challenge 390\Derived Column.Outputs[Derived Column Error Output]"
-                  description="Error Output of the Derived Column Transformation"
+                  refId="Package\Challenge 390\Data Conversion.Outputs[Data Conversion Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
-                  name="Derived Column Error Output"
-                  synchronousInputId="Package\Challenge 390\Derived Column.Inputs[Derived Column Input]">
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Challenge 390\Data Conversion.Inputs[Data Conversion Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Challenge 390\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      refId="Package\Challenge 390\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Challenge 390\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      lineageId="Package\Challenge 390\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Challenge 390\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      refId="Package\Challenge 390\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Challenge 390\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\Challenge 390\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -587,7 +582,7 @@
                       lineageId="Package\Challenge 390\Sort.Outputs[Sort Output].Columns[PLAYER_NAME]" />
                     <inputColumn
                       refId="Package\Challenge 390\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[RUNS_INT]"
-                      cachedDataType="i8"
+                      cachedDataType="ui8"
                       cachedName="RUNS_INT"
                       cachedSortKeyPosition="-1"
                       externalMetadataColumnId="Package\Challenge 390\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SUM_RUNS]"
@@ -784,6 +779,231 @@
               </outputs>
             </component>
             <component
+              refId="Package\Challenge 390\Replace * with blank"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Replace * with blank"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Challenge 390\Replace * with blank.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Challenge 390\Replace * with blank.Inputs[Derived Column Input].Columns[RUNS]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="RUNS"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[RUNS]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[REPLACE](#{Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[RUNS]},"*","")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">REPLACE(RUNS,"*","")</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Challenge 390\Replace * with blank.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Challenge 390\Replace * with blank.Inputs[Derived Column Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Challenge 390\Replace * with blank.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Challenge 390\Replace * with blank.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Challenge 390\Replace * with blank.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Challenge 390\Replace * with blank.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Challenge 390\Replace * with blank.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Challenge 390\Replace * with blank.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Challenge 390\Replace DNB with blank"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Replace DNB with blank"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Challenge 390\Replace DNB with blank.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Challenge 390\Replace DNB with blank.Inputs[Derived Column Input].Columns[RUNS]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="RUNS"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[RUNS]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[REPLACE](#{Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[RUNS]},"DNB","")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">REPLACE(RUNS,"DNB","")</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Challenge 390\Replace DNB with blank.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Challenge 390\Replace DNB with blank.Inputs[Derived Column Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Challenge 390\Replace DNB with blank.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Challenge 390\Replace DNB with blank.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Challenge 390\Replace DNB with blank.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Challenge 390\Replace DNB with blank.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Challenge 390\Replace DNB with blank.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Challenge 390\Replace DNB with blank.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Challenge 390\Replace TDNB with blank"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Replace TDNB with blank"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Challenge 390\Replace TDNB with blank.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Challenge 390\Replace TDNB with blank.Inputs[Derived Column Input].Columns[RUNS]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="RUNS"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[RUNS]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[REPLACE](#{Package\Challenge 390\OLE DB Source.Outputs[OLE DB Source Output].Columns[RUNS]},"TDNB","")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">REPLACE(RUNS,"TDNB","")</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Challenge 390\Replace TDNB with blank.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Challenge 390\Replace TDNB with blank.Inputs[Derived Column Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Challenge 390\Replace TDNB with blank.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Challenge 390\Replace TDNB with blank.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Challenge 390\Replace TDNB with blank.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Challenge 390\Replace TDNB with blank.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Challenge 390\Replace TDNB with blank.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Challenge 390\Replace TDNB with blank.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
               refId="Package\Challenge 390\Sort"
               componentClassID="Microsoft.Sort"
               contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
@@ -825,7 +1045,7 @@
                     </inputColumn>
                     <inputColumn
                       refId="Package\Challenge 390\Sort.Inputs[Sort Input].Columns[RUNS_INT]"
-                      cachedDataType="i8"
+                      cachedDataType="ui8"
                       cachedName="RUNS_INT"
                       lineageId="Package\Challenge 390\Aggregate.Outputs[Aggregate Output 1].Columns[RUNS_INT]">
                       <properties>
@@ -865,7 +1085,7 @@
                     </outputColumn>
                     <outputColumn
                       refId="Package\Challenge 390\Sort.Outputs[Sort Output].Columns[RUNS_INT]"
-                      dataType="i8"
+                      dataType="ui8"
                       lineageId="Package\Challenge 390\Sort.Outputs[Sort Output].Columns[RUNS_INT]"
                       name="RUNS_INT"
                       sortKeyPosition="-1">
@@ -890,10 +1110,25 @@
               name="Aggregate Output 1"
               startId="Package\Challenge 390\Aggregate.Outputs[Aggregate Output 1]" />
             <path
-              refId="Package\Challenge 390.Paths[Derived Column Output]"
+              refId="Package\Challenge 390.Paths[Data Conversion Output]"
               endId="Package\Challenge 390\Aggregate.Inputs[Aggregate Input 1]"
+              name="Data Conversion Output"
+              startId="Package\Challenge 390\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Challenge 390.Paths[Derived Column Output]"
+              endId="Package\Challenge 390\Replace DNB with blank.Inputs[Derived Column Input]"
               name="Derived Column Output"
-              startId="Package\Challenge 390\Derived Column.Outputs[Derived Column Output]" />
+              startId="Package\Challenge 390\Replace * with blank.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Challenge 390.Paths[Derived Column Output1]"
+              endId="Package\Challenge 390\Replace TDNB with blank.Inputs[Derived Column Input]"
+              name="Derived Column Output"
+              startId="Package\Challenge 390\Replace DNB with blank.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Challenge 390.Paths[Derived Column Output2]"
+              endId="Package\Challenge 390\Data Conversion.Inputs[Data Conversion Input]"
+              name="Derived Column Output"
+              startId="Package\Challenge 390\Replace TDNB with blank.Outputs[Derived Column Output]" />
             <path
               refId="Package\Challenge 390.Paths[OLE DB Source Output]"
               endId="Package\Challenge 390\Conditional Split.Inputs[Conditional Split Input]"
@@ -906,7 +1141,7 @@
               startId="Package\Challenge 390\Sort.Outputs[Sort Output]" />
             <path
               refId="Package\Challenge 390.Paths[USA Team]"
-              endId="Package\Challenge 390\Derived Column.Inputs[Derived Column Input]"
+              endId="Package\Challenge 390\Replace * with blank.Inputs[Derived Column Input]"
               name="USA Team"
               startId="Package\Challenge 390\Conditional Split.Outputs[USA Team]" />
           </paths>
@@ -1833,29 +2068,29 @@
     design-time-name="Package\Challenge 390">
     <LayoutInfo>
       <GraphLayout
-        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="153.6,41.6"
           Id="Package\Challenge 390\Conditional Split"
-          TopLeft="339.166661612689,171.499997444451" />
+          TopLeft="341.83332823962,178.166664011776" />
         <NodeLayout
           Size="152,41.6"
           Id="Package\Challenge 390\OLE DB Source"
-          TopLeft="339.999994933605,84.9999987334013" />
+          TopLeft="340.999994918704,84.9999987334013" />
         <EdgeLayout
           Id="Package\Challenge 390.Paths[OLE DB Source Output]"
-          TopLeft="415.983328273147,126.599998733401">
+          TopLeft="417.816661579162,126.599998733401">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,44.8999987110495"
+              EndConnector="0,51.5666652783751"
               Start="0,0"
-              End="0,37.3999987110495">
+              End="0,44.0666652783751">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,37.3999987110495" />
+                    End="0,44.0666652783751" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1867,75 +2102,25 @@
         <NodeLayout
           Size="126.4,41.6"
           Id="Package\Challenge 390\Aggregate"
-          TopLeft="331.999995052815,327.999995112419" />
-        <NodeLayout
-          Size="152.8,41.6"
-          Id="Package\Challenge 390\Derived Column"
-          TopLeft="330.1666617468,251.499996252358" />
-        <EdgeLayout
-          Id="Package\Challenge 390.Paths[Derived Column Output]"
-          TopLeft="406.5666617468,293.099996252358">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-11.3666666939853,34.899998860061"
-              Start="0,0"
-              End="-11.3666666939853,27.399998860061">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,13.4499994300305" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,13.4499994300305"
-                    Point2="0,17.4499994300305"
-                    Point3="-4,17.4499994300305" />
-                  <mssgle:LineSegment
-                    End="-7.36666669398534,17.4499994300305" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-7.36666669398534,17.4499994300305"
-                    Point2="-11.3666666939853,17.4499994300305"
-                    Point3="-11.3666666939853,21.4499994300305" />
-                  <mssgle:LineSegment
-                    End="-11.3666666939853,27.399998860061" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          TopLeft="362.999994590879,603.999990999699" />
         <NodeLayout
           Size="97.6,41.6"
           Id="Package\Challenge 390\Sort"
-          TopLeft="332.999995037913,399.999994039536" />
+          TopLeft="363.999994575977,675.999989926815" />
         <EdgeLayout
           Id="Package\Challenge 390.Paths[Aggregate Output 1]"
-          TopLeft="395.199995052815,369.599995112419">
+          TopLeft="409.633327916761,645.599990999698">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-13.4000000149011,30.3999989271164"
+              EndConnector="0,30.3999989271165"
               Start="0,0"
-              End="-13.4000000149011,22.8999989271164">
+              End="0,22.8999989271165">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,11.1999994635582" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,11.1999994635582"
-                    Point2="0,15.1999994635582"
-                    Point3="-4,15.1999994635582" />
-                  <mssgle:LineSegment
-                    End="-9.40000001490114,15.1999994635582" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-9.40000001490114,15.1999994635582"
-                    Point2="-13.4000000149011,15.1999994635582"
-                    Point3="-13.4000000149011,19.1999994635582" />
-                  <mssgle:LineSegment
-                    End="-13.4000000149011,22.8999989271164" />
+                    End="0,22.8999989271165" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1947,10 +2132,10 @@
         <NodeLayout
           Size="171.2,41.6"
           Id="Package\Challenge 390\OLE DB Destination"
-          TopLeft="331.999995052815,477.999992877245" />
+          TopLeft="362.999994590878,753.999988764524" />
         <EdgeLayout
           Id="Package\Challenge 390.Paths[Sort Output]"
-          TopLeft="381.799995037913,441.599994039536">
+          TopLeft="412.799994575977,717.599989926815">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -1985,46 +2170,198 @@
           </EdgeLayout.Labels>
         </EdgeLayout>
         <AnnotationLayout
-          Text="Derived Column - Replaces '*', 'DNB', 'TDNB' with blanks"
+          Text="Derived Column - Replaces '*', 'DNB', 'TDNB' with blanks&#xD;&#xA;&#xD;&#xA;Vibecoded solution to do &#xD;&#xA;multiple replaces in one line (unused):&#xD;&#xA; &#xD;&#xA;REPLACE(RUNS,&quot;*&quot;,&quot;&quot;) == &quot;DNB&quot; &#xD;&#xA;|| REPLACE(RUNS,&quot;*&quot;,&quot;&quot;) == &quot;TDNB&quot;&#xD;&#xA; ? NULL(DT_I8) : (DT_I8)REPLACE(RUNS,&quot;*&quot;,&quot;&quot;)"
           ParentId="Package\Challenge 390"
           FontInfo="{assembly:Null}"
-          Size="326.4,60"
+          Size="326.4,152"
           Id="589e0bb3-fc18-4f00-a3a6-e4a5442ddce8"
-          TopLeft="0.66666665673273,250.833329595625" />
+          TopLeft="4.66666659712803,236.833329804242" />
+        <NodeLayout
+          Size="172.8,41.6"
+          Id="Package\Challenge 390\Replace * with blank"
+          TopLeft="345.666661515832,288.999995693564" />
+        <NodeLayout
+          Size="190.4,41.6"
+          Id="Package\Challenge 390\Replace DNB with blank"
+          TopLeft="343.999994874001,343.333328217268" />
         <EdgeLayout
-          Id="Package\Challenge 390.Paths[USA Team]"
-          TopLeft="415.96666161269,213.099997444451">
+          Id="Package\Challenge 390.Paths[Derived Column Output]"
+          TopLeft="345.666661515832,309.799995693564">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-9.39999986588958,38.3999988079072"
+              EndConnector="-1.66666664183145,54.3333325237035"
               Start="0,0"
-              End="-9.39999986588958,30.8999988079072">
+              End="-9.16666664183145,54.3333325237035">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,15.1999994039536" />
+                    End="-20.1666666418315,0" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,15.1999994039536"
-                    Point2="0,19.1999994039536"
-                    Point3="-4,19.1999994039536" />
+                    Point1="-20.1666666418315,0"
+                    Point2="-24.1666666418315,0"
+                    Point3="-24.1666666418315,4" />
                   <mssgle:LineSegment
-                    End="-5.39999986588958,19.1999994039536" />
+                    End="-24.1666666418315,50.3333325237035" />
                   <mssgle:CubicBezierSegment
-                    Point1="-5.39999986588958,19.1999994039536"
-                    Point2="-9.39999986588958,19.1999994039536"
-                    Point3="-9.39999986588958,23.1999994039536" />
+                    Point1="-24.1666666418315,50.3333325237035"
+                    Point2="-24.1666666418315,54.3333325237035"
+                    Point3="-20.1666666418315,54.3333325237035" />
                   <mssgle:LineSegment
-                    End="-9.39999986588958,30.8999988079072" />
+                    End="-9.16666664183145,54.3333325237035" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Challenge 390.Paths[USA Team]"
+          TopLeft="418.63332823962,219.766664011776">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="13.4333332762123,69.2333316817881"
+              Start="0,0"
+              End="13.4333332762123,61.7333316817881">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.616665840894" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,30.616665840894"
+                    Point2="0,34.616665840894"
+                    Point3="4,34.616665840894" />
+                  <mssgle:LineSegment
+                    End="9.4333332762123,34.616665840894" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9.4333332762123,34.616665840894"
+                    Point2="13.4333332762123,34.616665840894"
+                    Point3="13.4333332762123,38.616665840894" />
+                  <mssgle:LineSegment
+                    End="13.4333332762123,61.7333316817881" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-28.0670116516948,24.1999994039536,46.7340234375,9.5537109375"
+              BoundingBox="-16.6503450806439,39.616665840894,46.7340234375,9.5537109375"
               RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="196.8,41.6"
+          Id="Package\Challenge 390\Replace TDNB with blank"
+          TopLeft="344.666661530733,395.333327442408" />
+        <EdgeLayout
+          Id="Package\Challenge 390.Paths[Derived Column Output1]"
+          TopLeft="343.999994874001,369.733328217268">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0.666666656732389,46.3999992251402"
+              Start="0,0"
+              End="-6.83333334326761,46.3999992251402">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-18.5,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-18.5,0"
+                    Point2="-22.5,0"
+                    Point3="-22.5,4" />
+                  <mssgle:LineSegment
+                    End="-22.5,42.3999992251402" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-22.5,42.3999992251402"
+                    Point2="-22.5,46.3999992251402"
+                    Point3="-18.5,46.3999992251402" />
+                  <mssgle:LineSegment
+                    End="-6.83333334326761,46.3999992251402" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="156,41.6"
+          Id="Package\Challenge 390\Data Conversion"
+          TopLeft="336.999994978309,500.499992541969" />
+        <EdgeLayout
+          Id="Package\Challenge 390.Paths[Derived Column Output2]"
+          TopLeft="443.066661530733,436.933327442408">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-28.0666665524244,63.5666650995605"
+              Start="0,0"
+              End="-28.0666665524244,56.0666650995605">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.7833325497803" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,27.7833325497803"
+                    Point2="0,31.7833325497803"
+                    Point3="-4,31.7833325497803" />
+                  <mssgle:LineSegment
+                    End="-24.0666665524244,31.7833325497803" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-24.0666665524244,31.7833325497803"
+                    Point2="-28.0666665524244,31.7833325497803"
+                    Point3="-28.0666665524244,35.7833325497803" />
+                  <mssgle:LineSegment
+                    End="-28.0666665524244,56.0666650995605" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Challenge 390.Paths[Data Conversion Output]"
+          TopLeft="414.999994978309,542.099992541969">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="11.1999996125699,61.8999984577299"
+              Start="0,0"
+              End="11.1999996125699,54.3999984577299">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.949999228865" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26.949999228865"
+                    Point2="0,30.949999228865"
+                    Point3="4,30.949999228865" />
+                  <mssgle:LineSegment
+                    End="7.19999961256991,30.949999228865" />
+                  <mssgle:CubicBezierSegment
+                    Point1="7.19999961256991,30.949999228865"
+                    Point2="11.1999996125699,30.949999228865"
+                    Point3="11.1999996125699,34.949999228865" />
+                  <mssgle:LineSegment
+                    End="11.1999996125699,54.3999984577299" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
